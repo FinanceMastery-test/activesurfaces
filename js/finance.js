@@ -570,4 +570,154 @@
     });
     return { nodes: out, anchors: an };
   };
+  /* =====================================================================
+     ВЕСЫ ЛИКВИДНОСТИ: слева оборотные активы, справа краткосрочные
+     обязательства. Наклон коромысла растёт с коэффициентом ликвидности.
+     q: 0 — все оборотные активы (текущая ликвидность),
+        1 — запасы и предоплаты сняты, остались деньги (быстрая).
+     ===================================================================== */
+  const KS = 0.3 / 1000, RT = FIN.ratios;
+  // наклонённый брус: центр (cx, cz), длина L вдоль x, толщина t, глубина d, угол a в плоскости xz
+  function tiltBar(cx, cz, L, t, d, a, op) {
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const P = (x, y, z) => [cx + x * ca - z * sa, y, cz + x * sa + z * ca];
+    const N = (x, y, z) => [x * ca - z * sa, y, x * sa + z * ca];
+    const hx = L / 2, hy = d / 2, hz = t / 2;
+    const F = (p, n, fc) => ({ p, n, c: PAL.navy, fc });
+    return { ord: 'seq', op, at: [cx, 0, cz], g: [
+      F([P(-hx, -hy, -hz), P(hx, -hy, -hz), P(hx, hy, -hz), P(-hx, hy, -hz)], N(0, 0, -1), PAL.white),
+      F([P(-hx, hy, -hz), P(hx, hy, -hz), P(hx, hy, hz), P(-hx, hy, hz)], N(0, 1, 0), PAL.white),
+      F([P(-hx, -hy, -hz), P(-hx, hy, -hz), P(-hx, hy, hz), P(-hx, -hy, hz)], N(-1, 0, 0), PAL.white),
+      F([P(hx, -hy, -hz), P(hx, hy, -hz), P(hx, hy, hz), P(hx, -hy, hz)], N(1, 0, 0), PAL.white),
+      F([P(-hx, -hy, -hz), P(hx, -hy, -hz), P(hx, -hy, hz), P(-hx, -hy, hz)], N(0, -1, 0), PAL.white),
+      F([P(-hx, -hy, hz), P(hx, -hy, hz), P(hx, hy, hz), P(-hx, hy, hz)], N(0, 0, 1), PAL.blue)
+    ] };
+  }
+  obj.scales = function (o) {
+    const op = opv(o.op), q = clamp(o.q || 0), out = [], an = {};
+    const PZ = 360, ARM = 330, HANG = 170, PW = 270, PD = 170;
+    const left = B.cash + B.ar + (1 - q) * (B.inventory + B.supplies + B.prepIns), right = RT.cl;
+    const r = left / right, a = (r - 1) / (r + 1) * 0.38; // левая чаша тяжелее, опускается
+    // основание и стойка
+    out.push(footShadow(-70, -70, 140, 140, 0, 0.1 * op, 14));
+    out.push(box({ x: -70, y: -70, z: 0, w: 140, d: 140, h: 16, fc: PAL.white, top: '#EEF1F7', op }));
+    out.push(box({ x: -11, y: -11, z: 16, w: 22, d: 22, h: PZ - 22, fc: PAL.white, top: PAL.blue, op }));
+    out.push(box({ x: -18, y: -18, z: PZ - 10, w: 36, d: 36, h: 18, fc: PAL.blue, top: PAL.blue, op }));
+    out.push(tiltBar(0, PZ + 14, ARM * 2 + 30, 12, 18, a, op));
+    const ends = [-1, 1].map(sd => [sd * ARM * Math.cos(a), PZ + 14 + sd * ARM * Math.sin(a)]);
+    ends.forEach(([ex, ez], i) => {
+      const pz = ez - HANG;
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([u, v]) => out.push(lineP([[ex, 0, ez], [ex + u * (PW / 2 - 14), v * (PD / 2 - 14), pz + 8]], PAL.navySoft, 0.8, '', { op })));
+      out.push(box({ x: ex - PW / 2, y: -PD / 2, z: pz, w: PW, d: PD, h: 8, fc: PAL.white, top: '#F3F6F9', op, order: -0.2 }));
+      if (i === 0) {
+        // деньги
+        const hc = B.cash * KS * 1.0;
+        out.push(obj.money({ x0: ex - PW / 2 + 16, y0: -48, z: pz + 8, w: 120, d: 96, h: hc, op, t: 18 }));
+        an.scCash = [ex - PW / 2 + 76, 0, pz + 8 + hc];
+        // запасы и предоплата — снимаются на шаге быстрой ликвидности
+        const lift = ease.inOut(q) * 170, so = op * (1 - ease.inOut(clamp(q * 1.3)));
+        const hi = (B.inventory + B.supplies) * KS, hp = Math.max(5, B.prepIns * KS);
+        if (so > 0.01) {
+          out.push(obj.slab('inv', { x: ex + 62, y: 0, z: pz + 8 + lift, w: 100, d: 100, h: hi, op: so }));
+          out.push(obj.slab('thin', { x: ex + 62, y: 0, z: pz + 8 + hi + lift, w: 70, d: 70, h: hp, op: so }));
+        }
+        an.scInv = [ex + 62, 0, pz + 8 + hi + hp + lift];
+        an.scL = [ex - PW / 2, 0, pz + 4];
+      } else {
+        const ha = RT.cl * KS;
+        out.push(obj.slab('adv', { x: ex, y: 0, z: pz + 8, w: 130, d: 110, h: ha, op }));
+        an.scR = [ex + 65, 0, pz + 8 + ha];
+      }
+    });
+    return { nodes: out, anchors: an };
+  };
+
+  /* Разрез пассивов: капитал внизу, обязательства сверху (доли от итога) */
+  obj.capStructure = function (o) {
+    const op = opv(o.op), k = ease.out(clamp(o.rise == null ? 1 : o.rise)), out = [], an = {};
+    const X = o.x || 0, W = 180, Kc = 0.3 / 1000;
+    const hc = B.shareCap * Kc * k, hr = Math.max(3, FIN.totals.retained * Kc) * k, ha = RT.cl * Kc * k;
+    out.push(footShadow(X - W / 2, -W / 2, W, W, 0, 0.1 * op, 14));
+    out.push(obj.slab('cap', { x: X, y: 0, w: W, d: W, h: hc, op }));
+    out.push(obj.slab('re', { x: X, y: 0, z: hc, w: W, d: W, h: hr, op }));
+    out.push(obj.slab('adv', { x: X, y: 0, z: hc + hr, w: W, d: W, h: ha, op }));
+    an.stEq = [X + W / 2, -W / 2, (hc + hr) / 2];
+    an.stL = [X + W / 2, -W / 2, hc + hr + ha / 2];
+    return { nodes: out, anchors: an };
+  };
+
+  /* =====================================================================
+     МОДЕЛЬ ДЮПОНА: рентабельность капитала как объём бруска.
+     Длина — рентабельность продаж, глубина — оборачиваемость активов,
+     высота — финансовый рычаг. k: 0 отрезок → 1 плита (ROA) → 2 брусок (ROE).
+     Часть высоты над уровнем 1,0 — вклад обязательств (рычаг > 1).
+     ===================================================================== */
+  const DX = 6000, DY = 900, DZ = 220;
+  obj.dupont = function (o) {
+    const op = opv(o.op), k = clamp(o.k == null ? 2 : o.k, 0, 2), out = [], an = {};
+    const a1 = ease.inOut(clamp(k)), a2 = ease.inOut(clamp(k - 1));
+    const LX = RT.margin * DX, LY = lerp(10, RT.turnover * DY, a1), LZ = lerp(10, RT.lev * DZ, a2), Z1 = Math.min(LZ, lerp(10, DZ, a2));
+    const x0 = -LX / 2, y0 = -RT.turnover * DY / 2;
+    out.push(footShadow(x0, y0, LX, LY, 0, 0.1 * op, 16));
+    out.push(box({ x: x0, y: y0, z: 0, w: LX, d: LY, h: Z1, fc: a1 < 0.05 ? '#F6DCE5' : '#E6EFF4', top: a1 < 0.05 ? '#F6DCE5' : PAL.blue, c: a1 < 0.05 ? PAL.burgundy : PAL.navy, op }));
+    if (LZ - Z1 > 0.5) out.push(box({ x: x0, y: y0, z: Z1, w: LX, d: LY, h: LZ - Z1, fc: '#FBEFF3', top: '#F6DCE5', c: PAL.burgundy, dash: '6 5', op }));
+    // размерные линии с засечками
+    const dim = (p0, p1, tk, c) => {
+      out.push(Object.assign(lineP([p0, p1], c || PAL.navy, 1, '', { op }), { order: 2 }));
+      [p0, p1].forEach(p => out.push(Object.assign(lineP([[p[0] - tk[0], p[1] - tk[1], p[2] - tk[2]], [p[0] + tk[0], p[1] + tk[1], p[2] + tk[2]]], c || PAL.navy, 1, '', { op }), { order: 2 })));
+    };
+    const off = 34;
+    dim([x0, y0 - off, 0], [x0 + LX, y0 - off, 0], [0, 9, 0], PAL.burgundy);
+    an.dpX = [x0 + LX / 2, y0 - off, 0];
+    if (a1 > 0.05) { dim([x0 + LX + off, y0, 0], [x0 + LX + off, y0 + LY, 0], [9, 0, 0]); an.dpY = [x0 + LX + off, y0 + LY / 2, 0]; }
+    if (a2 > 0.05) {
+      dim([x0 - off, y0, 0], [x0 - off, y0, LZ], [9, 0, 0]);
+      an.dpZ = [x0 - off, y0, LZ / 2];
+      // уровень рычага 1,0: дальше высоту дают обязательства
+      out.push(Object.assign(lineP([[x0 - off - 14, y0, DZ * a2], [x0, y0, DZ * a2]], PAL.burgundy, 1, '4 4', { op }), { order: 2 }));
+    }
+    an.dpTop = [0, y0 + LY / 2, LZ];
+    an.dpRoa = [0, y0 + LY / 2, Z1];
+    return { nodes: out, anchors: an };
+  };
+  /* =====================================================================
+     ГРАНИЦА ЛЕТ: вертикальная плоскость 31.12.2023. Слева ждут сырьё
+     и аванс покупателя; в 2024 году они переходят границу и становятся
+     себестоимостью и выручкой одного заказа. k: 0…3.
+       1 — сырьё → себестоимость 325 000
+       2 — аванс → часть выручки 200 000
+       3 — оплата при поставке 800 000 достраивает выручку до 1 000 000
+     ===================================================================== */
+  const KY = 0.25 / 1000;
+  obj.yearBorder = function (o) {
+    const op = opv(o.op), k = clamp(o.k || 0, 0, 3), out = [], an = {};
+    const PY = 250, PH = 330, XL = -320, XR = 300, XR2 = 500, YF = -105, YB = 115, S = 140;
+    // граница: прозрачная вертикальная плоскость
+    out.push({ p: [[0, -PY, 0], [0, PY, 0], [0, PY, PH], [0, -PY, PH]], n: [-1, 0, 0], two: true, c: '#9FC3D3', fc: '#C7DFE8', ns: true, op: op * 0.32, order: -3 });
+    out.push(Object.assign(lineP([[0, -PY, 0], [0, -PY, PH], [0, PY, PH]], PAL.navy, 1, '6 6', { op: op * 0.7 }), { order: -2.9 }));
+    out.push(Object.assign(lineP([[-520, -PY, 0], [720, -PY, 0]], PAL.navySoft, 0.8, '', { op: op * 0.5 }), { order: -3.2 }));
+    an.yb23 = [-330, -PY, 0]; an.yb24 = [330, -PY, 0];
+    const hI = B.inventory * KY, hA = B.custAdv * KY, hM = (RT.order - B.custAdv) * KY;
+    // перемещение через границу: x(t) и доля «после» по положению
+    const cross = (t, xr) => { const e = ease.inOut(clamp(t)), x = lerp(XL, xr, e); return { x, f: smooth(clamp((x + 50) / 100)) }; };
+    // 1 · сырьё → себестоимость
+    const c1 = cross(k, XR);
+    if (c1.f < 0.99) out.push(...obj.sheets({ x: c1.x, y: YF, s: S, h: hI, n: 8, op: op * (1 - c1.f) }));
+    if (c1.f > 0.01) out.push(box({ x: c1.x - S / 2, y: YF - S / 2, z: 0, w: S, d: S, h: hI, fc: '#F6DCE5', top: '#EFC3D2', c: PAL.burgundy, op: op * c1.f }));
+    an.ybInv = [c1.x, YF, hI];
+    // 2 · аванс → выручка
+    const c2 = cross(k - 1, XR2);
+    if (c2.f < 0.99) out.push(obj.slab('adv', { x: c2.x, y: YB, w: S, d: S, h: hA, op: op * (1 - c2.f) }));
+    if (c2.f > 0.01) out.push(obj.slab('cap', { x: c2.x, y: YB, w: S, d: S, h: hA, op: op * c2.f }));
+    an.ybAdv = [c2.x, YB, hA];
+    // 3 · оплата при поставке приходит со стороны 2024 года и ложится сверху
+    const a3 = ease.inOut(clamp(k - 2));
+    if (a3 > 0.01) {
+      const mx = lerp(XR2 + 260, XR2, a3), mz = hA + (1 - a3) * 40;
+      out.push(obj.money({ x0: mx - S / 2, y0: YB - S / 2, z: mz, w: S, d: S, h: hM, op: op * clamp(a3 * 2), t: 25 }));
+      an.ybCash = [mx, YB, mz + hM];
+    }
+    an.ybRev = [XR2 + S / 2, YB - S / 2, hA + hM * a3];
+    return { nodes: out, anchors: an };
+  };
 })();

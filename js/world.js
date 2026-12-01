@@ -128,12 +128,16 @@
     ['hOp', s => obj.channels({ op: s.hOp, k: s.hK, t: s.time })],
     ['eOp', s => obj.compare({ op: s.eOp, pos: s.ePos })],
     ['iOp', s => obj.iceberg({ op: s.iOp, k: s.iK, w: s.iW })],
-    ['rOp', s => obj.reports({ op: s.rOp, rise: s.rRise })]
+    ['rOp', s => obj.reports({ op: s.rOp, rise: s.rRise })],
+    ['scOp', s => obj.scales({ op: s.scOp, q: s.scQ })],
+    ['stOp', s => obj.capStructure({ op: s.stOp, rise: s.stRise, x: 760 })],
+    ['dpOp', s => obj.dupont({ op: s.dpOp, k: s.dpK })],
+    ['ybOp', s => obj.yearBorder({ op: s.ybOp, k: s.ybK })]
   ];
   const DEF = {
     pT: 0, bOp: 0, pD: 0, lOp: 0, fOp: 0, mOp: 0, aOp: 0, lqOp: 0, lvl: 0, cOp: 0, hOp: 0, eOp: 0, rOp: 0, tOp: 0, t2Op: 0,
     wave: 1, bend: 0, roll: 0, explode: 0, px: 0, pz: 0, unused: 0, flex: 0, speed: 0,
-    dOp: 0, dK: 0, aFocus: 0, aSplit: 0, fRise: 1, mRise: 1, aRise: 1, lqRise: 1, hRise: 1, eRise: 1, rRise: 1, spread: 1, aFlat: 0, cPos: 0, wire: 0, pS: 0, tlOp: 0, tlA: 1, tlB: 15, hK: 0, ePos: 0, iOp: 0, iK: 0, iW: 0
+    dOp: 0, dK: 0, aFocus: 0, aSplit: 0, fRise: 1, mRise: 1, aRise: 1, lqRise: 1, hRise: 1, eRise: 1, rRise: 1, spread: 1, aFlat: 0, cPos: 0, wire: 0, pS: 0, tlOp: 0, tlA: 1, tlB: 15, hK: 0, ePos: 0, iOp: 0, iK: 0, iW: 0, scOp: 0, scQ: 0, stOp: 0, stRise: 1, dpOp: 0, dpK: 0, ybOp: 0, ybK: 0
   };
   const PARAMS = Object.keys(DEF);
   const ALL = CAMKEYS.concat(PARAMS);
@@ -221,8 +225,23 @@
     e2: { scene: 'cmp', cam: { yaw: 0, pitch: 14, scale: 1.0, cx: 960, cy: 440, tx: -105, ty: 0, tz: 40, persp: 0.3, dist: 3000 }, k: { eOp: 1, ePos: 2 }, dur: 2600, kt: { ePos: { dur: 2600 } } },
     e3: { scene: 'cmp', cam: { yaw: 0, pitch: 14, scale: 1.0, cx: 960, cy: 440, tx: -95, ty: 0, tz: 40, persp: 0.3, dist: 3000 }, k: { eOp: 1, ePos: 3 }, dur: 2600, kt: { ePos: { dur: 2600 } } },
     e4: { scene: 'cmp', cam: { yaw: 0, pitch: 14, scale: 1.0, cx: 960, cy: 440, tx: -85, ty: 0, tz: 40, persp: 0.3, dist: 3000 }, k: { eOp: 1, ePos: 4 }, dur: 2600, kt: { ePos: { dur: 2600 } } },
+    /* 15 · весы ликвидности справа, расчёты слева → разрез пассивов */
+    lq0: { scene: 'lq', cam: { yaw: -22, pitch: 14, scale: 0.92, cx: 1240, cy: 760, tx: 0, ty: 0, tz: 200, persp: 0.4, dist: 2600 }, k: { scOp: 1, scQ: 0 }, dur: 2000, kt: { iOp: { dur: 800 }, scOp: { delay: 500, dur: 800 } } },
+    lq1: { scene: 'lq', cam: { yaw: -18, pitch: 14, scale: 0.92, cx: 1240, cy: 760, tx: 0, ty: 0, tz: 200, persp: 0.4, dist: 2600 }, k: { scOp: 1, scQ: 1 }, dur: 1800, kt: { scQ: { delay: 200, dur: 1800 } } },
+    lq2: { scene: 'lq', rise: ['stRise'], cam: { yaw: -22, pitch: 16, scale: 0.9, cx: 1180, cy: 690, tx: 760, ty: 0, tz: 190, persp: 0.4, dist: 2600 }, k: { scOp: 0, scQ: 1, stOp: 1 }, dur: 2000, kt: { scOp: { dur: 900 }, stOp: { delay: 600, dur: 600 }, stRise: { delay: 700, dur: 1500 } } },
+    /* 16 · модель Дюпона: брусок слева, расчёты справа */
+    dp0: { scene: 'dp', cam: { yaw: -34, pitch: 26, scale: 1.25, cx: 720, cy: 680, tx: 0, ty: 0, tz: 0, persp: 0.4, dist: 2600 }, k: { dpOp: 1, dpK: 0 }, dur: 2000, kt: { scOp: { dur: 800 }, stOp: { dur: 800 }, dpOp: { delay: 500, dur: 700 } } },
+    dp1: { scene: 'dp', cam: { yaw: -30, pitch: 30, scale: 1.05, cx: 720, cy: 680, tx: 0, ty: 0, tz: 40, persp: 0.4, dist: 2600 }, k: { dpOp: 1, dpK: 1 }, dur: 1800, kt: { dpK: { delay: 200, dur: 1600 } } },
+    dp2: { scene: 'dp', cam: { yaw: -28, pitch: 24, scale: 0.95, cx: 720, cy: 660, tx: 0, ty: 0, tz: 130, persp: 0.4, dist: 2600 }, k: { dpOp: 1, dpK: 2 }, dur: 1800, kt: { dpK: { delay: 200, dur: 1600 } } },
+    dp3: { scene: 'dp', cam: { yaw: -22, pitch: 22, scale: 0.95, cx: 720, cy: 660, tx: 0, ty: 0, tz: 130, persp: 0.4, dist: 2600 }, k: { dpOp: 1, dpK: 2 }, dur: 1600 },
+    /* 16 · граница лет: модель слева, проводки справа */
+    yb0: { scene: 'yb', cam: { yaw: -20, pitch: 18, scale: 0.86, cx: 760, cy: 690, tx: 120, ty: 0, tz: 120, persp: 0.4, dist: 2600 }, k: { ybOp: 1, ybK: 0 }, dur: 2000, kt: { dpOp: { dur: 800 }, ybOp: { delay: 500, dur: 700 } } },
+    yb1: { scene: 'yb', cam: { yaw: -20, pitch: 18, scale: 0.86, cx: 760, cy: 690, tx: 120, ty: 0, tz: 120, persp: 0.4, dist: 2600 }, k: { ybOp: 1, ybK: 1 }, dur: 2200, kt: { ybK: { delay: 200, dur: 2000 } } },
+    yb2: { scene: 'yb', cam: { yaw: -20, pitch: 18, scale: 0.86, cx: 760, cy: 690, tx: 120, ty: 0, tz: 120, persp: 0.4, dist: 2600 }, k: { ybOp: 1, ybK: 2 }, dur: 2200, kt: { ybK: { delay: 200, dur: 2000 } } },
+    yb3: { scene: 'yb', cam: { yaw: -20, pitch: 18, scale: 0.86, cx: 760, cy: 690, tx: 120, ty: 0, tz: 120, persp: 0.4, dist: 2600 }, k: { ybOp: 1, ybK: 3 }, dur: 2200, kt: { ybK: { delay: 200, dur: 2000 } } },
+    yb4: { scene: 'yb', cam: { yaw: -14, pitch: 18, scale: 0.86, cx: 760, cy: 690, tx: 120, ty: 0, tz: 120, persp: 0.4, dist: 2600 }, k: { ybOp: 1, ybK: 3 }, dur: 1600 },
     /* 14 · три документа в центре → полноэкранное здание с нижней панелью → общий план */
-    rep: { scene: 'rep', rise: RISE.r, cam: { yaw: 0, pitch: 6, scale: 0.85, cx: 960, cy: 700, tx: 0, ty: 0, tz: 180 }, k: { rOp: 1 }, dur: 2000, kt: { eOp: { dur: 800 }, rOp: { delay: 300, dur: 600 }, rRise: { delay: 400, dur: 2600 } } },
+    rep: { scene: 'rep', rise: RISE.r, cam: { yaw: 0, pitch: 6, scale: 0.85, cx: 960, cy: 700, tx: 0, ty: 0, tz: 180 }, k: { rOp: 1 }, dur: 2000, kt: { eOp: { dur: 800 }, dpOp: { dur: 800 }, ybOp: { dur: 800 }, rOp: { delay: 300, dur: 600 }, rRise: { delay: 400, dur: 2600 } } },
     end0: { scene: 'end', drift: -0.06, cam: Object.assign({ yaw: -40, pitch: 20, scale: 0.86, cx: 960, cy: 470, persp: 0.6, dist: 2400 }, BLD), k: { bOp: 1, flex: 1 }, dur: 2400, kt: { rOp: { dur: 900 }, bOp: { delay: 600, dur: 900 }, flex: { delay: 1300, dur: 1800 } } },
     end1: { scene: 'end', cam: Object.assign({ yaw: -30, pitch: 42, scale: 0.5, cx: 1420, cy: 640, persp: 1, dist: 2600 }, BLD), k: { bOp: 1, flex: 1 }, dur: 3200 }
   };

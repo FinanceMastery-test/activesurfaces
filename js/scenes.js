@@ -22,6 +22,9 @@
     opIn: fmt(C.rows.op.reduce((a, r) => a + Math.max(0, r.v), 0), { plus: true }), opOut: fmt(C.rows.op.reduce((a, r) => a + Math.min(0, r.v), 0)),
     sharesP: fmt(Math.max(...C.rows.fin.map(r => r.v)), { plus: true }), loan: fmt(Math.min(...C.rows.fin.filter(r => r.v > 0).map(r => r.v))),
     pEq: FIN.pct(V.ppeNet / T.totalA), pInv: FIN.pct(V.inventory / T.totalA), pCash: FIN.pct(V.cash / T.totalA), pIns: FIN.pct(V.prepIns / T.totalA), pSup: FIN.pct(V.supplies / T.totalA),
+    rCur: FIN.ratios.txt.current, rQuick: FIN.ratios.txt.quick, rAbs: FIN.ratios.txt.abs, rWc: fmt(FIN.ratios.wc), rCa: fmt(FIN.ratios.ca), rCl: fmt(FIN.ratios.cl),
+    rAr: fmt(FIN.ratios.ar), rInvPrep: fmt(B.inventory + B.supplies + B.prepIns), eqTot: fmt(T.equity), orderT: fmt(FIN.ratios.order), orderRest: fmt(FIN.ratios.order - B.custAdv), rAut: FIN.ratios.txt.autonomy, rAutP: FIN.ratios.txt.autonomyP, rDe: FIN.ratios.txt.de, rDebtP: FIN.ratios.txt.debtP, rCover: FIN.ratios.txt.cover,
+    rMargin: FIN.ratios.txt.margin, rTurn: FIN.ratios.txt.turnover, rLev: FIN.ratios.txt.lev, rRoa: FIN.ratios.txt.roa, rRoe: FIN.ratios.txt.roe, intAbs: fmt(-P.interest),
     // полная косвенная сверка прибыли и операционного потока (из FIN.wfBridge)
     recon: FIN.wfBridge.slice(0, -1).map((r, i) => (i === 0 ? fmt(r.v) : (r.v < 0 ? '\u2212\u00A0' : '+\u00A0') + fmt(Math.abs(r.v)))).join(' ') + ' = ' + fmt(FIN.wfBridge[FIN.wfBridge.length - 1].v)
   };
@@ -210,6 +213,42 @@
   });
 
   /* ---------- 11 · точный водопад рядом с конвейером ---------- */
+  /* ---------- Приложение: проводки по операциям и полные формы отчётности ---------- */
+  const JE_NAME = {
+    cash: 'Денежные средства', ar: 'Дебиторская задолженность', supplies: 'Канцтовары', prepIns: 'Предоплаченные расходы',
+    prepLegal: 'Аванс юристам', equip: 'Основные средства (оборудование)', accDep: 'Накопленная амортизация', inventory: 'Запасы (сырьё)',
+    loan: 'Кредитная линия', ap: 'Кредиторская задолженность', custAdv: 'Договорное обязательство (аванс покупателя)', shareCap: 'Уставный капитал',
+    revenue: 'Выручка', cogs: 'Себестоимость продаж', interest: 'Финансовые расходы (проценты)', legal: 'Расходы на юридические услуги',
+    insurance: 'Расходы на страхование', dep: 'Амортизация'
+  };
+  // дебет: рост активов или расходов, уменьшение обязательств, капитала и доходов
+  const journal = FIN.TX.map(t => {
+    const dr = [], cr = [];
+    for (const k in t.e) {
+      const v = t.e[k], isA = FIN.ACC[k][0] === 'A';
+      ((isA ? v > 0 : v < 0) ? dr : cr).push({ a: JE_NAME[k], v: Math.abs(v) });
+    }
+    return { n: t.n, date: t.date, text: t.text, dr, cr };
+  });
+  journal.forEach(j => FIN.checks.push({ name: 'Проводка ' + j.n + ': дебет = кредит', ok: j.dr.reduce((a, x) => a + x.v, 0) === j.cr.reduce((a, x) => a + x.v, 0) }));
+  FIN.ok = FIN.checks.every(c => c.ok);
+  Deck.build('appx', s => {
+    const kind = s.dataset.kind;
+    if (kind === 'je') {
+      const [a, b] = s.dataset.range.split('-').map(Number), host = s.querySelector('.je');
+      host.innerHTML = '<div class="je-row je-h"><span>№</span><span>Дата</span><span>Операция</span><span>Дебет</span><span>Кредит</span></div>' +
+        journal.filter(j => j.n >= a && j.n <= b).map(j => {
+          const side = L => L.map(x => '<span class="je-l"><i>' + x.a + '</i><b>' + fmt(x.v) + '</b></span>').join('');
+          return '<div class="je-row"><span class="n">' + j.n + '</span><span class="dt">' + j.date + '</span><span class="tx">' + j.text + '</span><span class="dr">' + side(j.dr) + '</span><span class="cr">' + side(j.cr) + '</span></div>';
+        }).join('');
+      return;
+    }
+    const src = { bal: ['.s-balance .fs-a', '.s-balance .fs-p'], pl: ['.s-pl .pl-card'], cf: ['.s-cf .fs-a', '.s-cf .fs-p'] }[kind];
+    if (!src) return;
+    const cols = s.querySelectorAll('.fs-col');
+    src.forEach((q, i) => { const from = document.querySelector(q); if (from && cols[i]) cols[i].innerHTML = from.innerHTML; });
+  });
+
   Deck.build('wf2d', s => {
     const host = s.querySelector('.wf2d'), items = FIN.wfProfit, max = P.revenue;
     const W = 560, H = 210, bw = 58, gap = (W - bw * items.length) / (items.length - 1);

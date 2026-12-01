@@ -245,7 +245,29 @@
   };
   chk('ОДДС косвенный: операционный поток = прямому', cfIndirect.op.reduce((a, r) => a + r.v, 0) === cf.op);
 
+  /* ---------- Финансовые коэффициенты (по остаткам на 31.12.2023: компания начала год с нуля) ---------- */
+  const rnd = (x, d) => Math.round(x * Math.pow(10, d) + 1e-9) / Math.pow(10, d);
+  const dec = (x, d) => rnd(x, d).toFixed(d).replace('.', ',');
+  const pc = (x, d) => dec(x * 100, d) + '%';
+  const curL = totalL; // все обязательства на конец года краткосрочные (аванс покупателя)
+  const R = {
+    ca: current, cl: curL, quickNum: bal.cash + bal.ar, cash: bal.cash, ar: bal.ar,
+    current: current / curL, quick: (bal.cash + bal.ar) / curL, abs: bal.cash / curL, wc: current - curL,
+    autonomy: equity / totalA, de: totalL / equity, debtShare: totalL / totalA, cover: pl.operating / -pl.interest,
+    margin: pl.net / pl.revenue, turnover: pl.revenue / totalA, lev: totalA / equity, roa: pl.net / totalA, roe: pl.net / equity
+  };
+  R.order = 1000000; // заказ из операции 11: аванс 20% = 200 000
+  chk('Заказ 1 000 000: аванс покупателя составляет 20%', bal.custAdv === R.order * 0.2 && /1 000 000/.test(TX[10].text));
+  R.txt = {
+    current: dec(R.current, 2), quick: dec(R.quick, 2), abs: dec(R.abs, 2), autonomy: dec(R.autonomy, 2), autonomyP: pc(R.autonomy, 1),
+    de: dec(R.de, 2), debtP: pc(R.debtShare, 1), cover: dec(R.cover, 2),
+    margin: pc(R.margin, 1), turnover: dec(R.turnover, 2), lev: dec(R.lev, 2), roa: pc(R.roa, 1), roe: pc(R.roe, 1)
+  };
+  chk('Коэффициенты: текущая ликвидность 3,22, быстрая 1,53', R.txt.current === '3,22' && R.txt.quick === '1,53');
+  chk('DuPont: маржа × оборачиваемость × рычаг = ROE', Math.abs(R.margin * R.turnover * R.lev - R.roe) < 1e-12);
+  chk('DuPont: маржа × оборачиваемость = ROA', Math.abs(R.margin * R.turnover - R.roa) < 1e-12);
+
   function pct(x, digits) { return (x * 100).toFixed(digits == null ? 1 : digits).replace('.', ',') + '%'; }
 
-  global.FIN = { ACC, TX, bal, pl, cf, cfIndirect, cashPath, balance, assetsView, pct, opsRows, opsTotals, plRows, wfProfit, wfBridge, totals: { totalA, totalL, equity, retained, nonCurrent, current, ppeNet }, checks, fmt, ok: checks.every(c => c.ok) };
+  global.FIN = { ratios: R, ACC, TX, bal, pl, cf, cfIndirect, cashPath, balance, assetsView, pct, opsRows, opsTotals, plRows, wfProfit, wfBridge, totals: { totalA, totalL, equity, retained, nonCurrent, current, ppeNet }, checks, fmt, ok: checks.every(c => c.ok) };
 })(window);

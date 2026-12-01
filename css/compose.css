@@ -370,7 +370,7 @@
 .s-cover .rn-title { position: absolute; left: 96px; top: 360px; width: 1120px; margin: 0; font: 700 82px/1.12 var(--f-body), Arial, sans-serif; letter-spacing: -0.01em; color: #fff; }
 .s-cover .rn-who { position: absolute; left: 100px; top: 700px; width: 1120px; margin: 0; font: 700 26px/1.4 var(--f-body), Arial, sans-serif; color: #fff; }
 .s-thanks .rn-thanks { position: absolute; left: 50px; top: 372px; margin: 0; font: 900 150px/.88 var(--f-head), 'Arial Black', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; color: #4E6A92; }
-.deck[data-slide="1"] .foot, .deck[data-slide="16"] .foot { opacity: 0; }
+.deck[data-slide="1"] .foot, .deck[data-slide="18"] .foot { opacity: 0; }
 
 /* ---------- 02 · План ---------- */
 .s-title .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -378,3 +378,64 @@
 .t-plan li { display: grid; grid-template-columns: 76px 1fr; align-items: baseline; padding: 13px 0 14px; border-top: 1px solid var(--line); font: 600 32px/1.15 var(--f-head), sans-serif; letter-spacing: -0.01em; color: var(--ink); }
 .t-plan li:last-child { border-bottom: 1px solid var(--line); }
 .t-plan li b { font: 500 16px/1 var(--f-mono), monospace; letter-spacing: .14em; color: var(--burgundy); }
+
+/* ---------- 15–16 · ликвидность и модель Дюпона: расчёты карточками ---------- */
+.s-lq .b-head, .s-dp .b-head { width: 1400px; }
+.s-lq .b-head .h-giant, .s-dp .b-head .h-giant { font-size: calc(54px * var(--head-scale)); }
+.calc { position: absolute; top: 330px; width: 640px; }
+.s-lq .calc { left: var(--pad-x); }
+.s-dp .calc { right: var(--pad-x); top: 430px; width: 600px; }
+.calc .cr { padding: 16px 0 18px; border-top: 1px solid var(--line); }
+.calc .cr:first-child { border-top: 3px solid var(--navy); }
+.calc .cr small { display: block; font: 500 13px/1 var(--f-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+.calc .cr .f { margin: 10px 0 0; font-size: 18px; line-height: 1.35; color: var(--muted); }
+.calc .cr .n { margin: 8px 0 0; font: 600 26px/1.2 var(--f-body); font-variant-numeric: tabular-nums; color: var(--ink); }
+.calc .cr .n b { font: 700 34px/1 var(--f-head), sans-serif; color: var(--burgundy); margin-left: 4px; }
+.calc .cn { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 20px; line-height: 1.45; color: var(--ink2); }
+.calc[data-only].is-cur { transition-delay: .9s; }
+.dp-eq { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 290px; display: flex; align-items: flex-end; gap: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.dp-eq .q small { display: block; font: 500 13px/1 var(--f-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.dp-eq .q b { display: block; min-height: 44px; margin-top: 10px; font: 700 42px/1 var(--f-head), sans-serif; font-variant-numeric: tabular-nums; color: var(--navy); }
+.dp-eq .q.r b { color: var(--burgundy); }
+.dp-eq i { font: 500 38px/1 var(--f-head), sans-serif; font-style: normal; color: var(--burgundy); padding-bottom: 4px; }
+.s-dp .dp-res { left: auto; right: var(--pad-x); top: 430px; width: 600px; }
+.s-dp .dp-res > b { font-size: calc(120px * var(--head-scale)); }
+.s-dp .dp-res p { font-size: 21px; }
+
+/* ---------- 16 · граница лет ---------- */
+.s-yb .b-head { width: 1400px; }
+.s-yb .b-head .h-giant { font-size: calc(54px * var(--head-scale)); }
+.s-yb .calc { right: var(--pad-x); top: 430px; width: 560px; }
+.s-yb .yb-res { left: auto; right: var(--pad-x); top: 430px; width: 560px; }
+.s-yb .yb-res > b { font-size: calc(110px * var(--head-scale)); white-space: nowrap; }
+.s-yb .yb-res p { font-size: 21px; }
+.yb-eq { right: auto; width: 1100px; }
+.lbl.yr::before, .lbl.yr::after { display: none; }
+.lbl.yr > div { bottom: auto; top: 0; transform: translate(-50%, 18px); padding: 0; background: none; border: 0; font: 700 44px/1 var(--f-head), sans-serif; letter-spacing: -0.01em; color: var(--navy); opacity: .35; }
+
+/* ---------- Приложение: статичные таблицы ---------- */
+.s-appx { background: var(--bg); }
+.ax-head { position: absolute; left: var(--pad-x); top: 96px; width: 1600px; }
+.ax-head .h-giant { margin-top: 18px; font-size: calc(46px * var(--head-scale)); }
+.s-appx .fs-wrap { top: 250px; }
+.s-appx .fs-wrap.ax-one { grid-template-columns: 1fr; right: auto; width: 1100px; }
+.s-appx .fs-row { font-size: 20px; padding: 5px 0; }
+.s-appx .fs-row .l small { font-size: 14px; margin-top: 1px; }
+.s-appx .fs-sec { margin-top: 8px; font-size: calc(17px * var(--head-scale) / 0.84); padding-bottom: 6px; }
+.s-appx .fs-row.total { font-size: 22px; padding: 11px 20px; }
+.s-appx .fs-col { padding: 12px 34px 16px; }
+.pol { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 250px; background: var(--white); border-top: 3px solid var(--navy); }
+.pol-row { display: grid; grid-template-columns: 430px 1fr 200px; gap: 28px; align-items: baseline; padding: 12px 28px; border-bottom: 1px solid var(--line2); }
+.pol-row b { font-size: 20px; font-weight: 600; color: var(--ink); }
+.pol-row p { margin: 0; font-size: 19px; line-height: 1.4; color: var(--ink2); }
+.pol-row span { font: 500 14px/1.3 var(--f-mono), monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--burgundy); }
+.pol-h b, .pol-h p, .pol-h span { font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.je { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 250px; background: var(--white); border-top: 3px solid var(--navy); }
+.je-row { display: grid; grid-template-columns: 40px 76px 1fr 480px 480px; gap: 20px; align-items: start; padding: 14px 24px; border-bottom: 1px solid var(--line2); font-size: 20px; line-height: 1.3; }
+.je-row .n { font: 600 14px/1.5 var(--f-mono), monospace; color: var(--burgundy); }
+.je-row .dt { font: 500 14px/1.5 var(--f-mono), monospace; color: var(--muted); }
+.je-l { display: flex; justify-content: space-between; gap: 16px; }
+.je-l + .je-l { margin-top: 3px; }
+.je-l i { font-style: normal; color: var(--ink); }
+.je-l b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--navy); white-space: nowrap; }
+.je-h span { font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }

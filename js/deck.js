@@ -53,7 +53,7 @@
        полки (вправо/влево, короче/длиннее). Берётся первое, где текст не
        лежит на линиях и гранях модели, на другом тексте и не выходит за край.
        Линия-выноска вытягивается до выбранного места.                      */
-    const AUTO_SKIP = ['side-l', 'side-r', 'side', 'below', 'cap', 'rdcap', 'mon', 'opn', 'badge', 'fcard', 'zero', 'live']; // живые счётчики едут вместе с моделью и видны всегда
+    const AUTO_SKIP = ['yr', 'side-l', 'side-r', 'side', 'below', 'cap', 'rdcap', 'mon', 'opn', 'badge', 'fcard', 'zero', 'live']; // живые счётчики едут вместе с моделью и видны всегда
     const CANDS = [[24, -24, 0], [56, -56, 0], [-24, -24, 1], [-56, -56, 1], [140, -30, 0], [-140, -30, 1], [30, -120, 0], [-30, -120, 1], [96, -96, 0], [-96, -96, 1], [200, -60, 0], [-200, -60, 1], [60, -170, 0], [-60, -170, 1], [56, 56, 0], [-56, 56, 1]];
     const effOp = e => { let o = 1; for (let n = e; n && n.nodeType === 1 && n !== deck; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
     function autoPlace(s) {
@@ -72,7 +72,7 @@
       });
       // неподвижный текст слайда
       const fixed = [];
-      s.querySelectorAll('h1,h2,h3,p,li,.kicker,.lc small,.lc b,.eq-row,.da-line,.op-row,.fs-row,.result,.wcap,.cfm,.wf2d,.collapse .cb,.thesis,.eq').forEach(e => {
+      s.querySelectorAll('h1,h2,h3,p,li,.kicker,.lc small,.lc b,.calc .cr,.dp-eq,.eq-row,.da-line,.op-row,.fs-row,.result,.wcap,.cfm,.wf2d,.collapse .cb,.thesis,.eq').forEach(e => {
         if (e.closest('.lbl')) return;
         if (effOp(e) < 0.3) return;
         const r = e.getBoundingClientRect(); if (r.width < 2) return;
@@ -209,8 +209,8 @@
         s.classList.add('is-active');
         deck.dataset.slide = s.dataset.num;
         cur = i;
-        const n = +s.dataset.num || i + 1;
-        numEl.textContent = String(n).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+        const raw = s.dataset.num, n = isNaN(+raw) ? total + 1 : +raw || i + 1;
+        numEl.textContent = isNaN(+raw) ? 'Приложение ' + raw : String(n).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
         Array.from(prog.children).forEach((b, k) => { b.className = k + 1 < n ? 'on' : k + 1 === n ? 'cur' : ''; });
         if (secEl) secEl.textContent = s.dataset.section || '';
         noteEl.textContent = s.dataset.note || '';
@@ -222,7 +222,10 @@
       else if (entered && dir > 0 && st === 0 && s.dataset.intro && s._shots[0]) World.intro(s._shots[0]);
       applyStep(s, st, dir);
     }
-    function next() { const s = slides[cur]; if (step < s._max) go(cur, step + 1); else if (cur < slides.length - 1) go(cur + 1, 0); }
+    // приложение открывается только через содержание: из основной части «дальше» туда не ведёт
+    const isAppx = s => s && s.dataset.appx != null;
+    const lastMain = () => { let k = slides.length - 1; while (k > 0 && isAppx(slides[k])) k--; return k; };
+    function next() { const s = slides[cur]; if (step < s._max) go(cur, step + 1); else if (cur < slides.length - 1 && (isAppx(s) || !isAppx(slides[cur + 1]))) go(cur + 1, 0); }
     function prev() { if (step > 0) go(cur, step - 1); else if (cur > 0) go(cur - 1, slides[cur - 1]._max); }
 
     function fit() {
@@ -251,7 +254,7 @@
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
       else if (k === 'Home') go(0, 0);
-      else if (k === 'End') go(slides.length - 1, 0);
+      else if (k === 'End') go(lastMain(), 0);
       else if ('fFаА'.includes(k)) fullscreen();
       else if ('tTеЕ'.includes(k)) { fontIdx = (fontIdx + 1) % FONTS.length; setFont(fontIdx); toast('Шрифты: ' + FONTS[fontIdx].name); }
     });
