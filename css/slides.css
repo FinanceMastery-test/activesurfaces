@@ -1,0 +1,160 @@
+/* =====================================================================
+   Active Surfaces · стили слайдов 2, 4–7, 10–14
+   ===================================================================== */
+
+/* Фоновое слово «ОГРАНИЧЕНИЯ» и варианты подписей */
+.world-word.ghost { fill: #E2E5EA; font-size: calc(250px * var(--head-scale) / 0.84); }
+.lbl.warn > div span { background: var(--burgundy); }
+.lbl.warn::after { background: var(--burgundy); }
+.lbl.mini > div { font-size: 17px; font-weight: 600; padding: 7px 12px; transform: translate(-50%, -34px); }
+.lbl.mini::after { height: 30px; }
+.lbl.tag.neg > div b { color: var(--burgundy); }
+.lbl.tag.pos > div b { color: var(--navy); }
+.lbl.tag.key > div { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+.lbl.tag.key > div small { color: rgba(255, 255, 255, .8); }
+.lbl.tag > div b { font-weight: 700; }
+
+/* ---------- 02 · Ограничения ---------- */
+.s-lim .l-head { position: absolute; left: var(--pad-x); top: 128px; width: 820px; }
+.s-lim .h-giant { font-size: calc(78px * var(--head-scale)); margin-top: 24px; }
+.pts { position: absolute; left: var(--pad-x); top: 560px; width: 640px; margin: 0; padding: 0; list-style: none; }
+.pts li { display: grid; grid-template-columns: 56px 1fr; gap: 6px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 24px; line-height: 1.45; color: var(--ink); }
+.pts li b { font: 600 15px/1.9 var(--f-mono), monospace; color: var(--burgundy); }
+
+/* ---------- 04 · Производство ---------- */
+.ln-head { position: absolute; left: var(--pad-x); top: 120px; width: 900px; }
+.ln-head .h-giant { font-size: calc(72px * var(--head-scale)); margin-top: 22px; }
+.ln-cap { position: absolute; left: var(--pad-x); top: 330px; width: 640px; }
+.ln-cap p { position: absolute; left: 0; top: 0; margin: 0; font-size: 24px; line-height: 1.5; color: var(--ink2); padding-left: 22px; border-left: 3px solid var(--burgundy); }
+.ln-cap p b { color: var(--ink); }
+
+/* ---------- 05 · Основатели ---------- */
+.fo-head { position: absolute; left: var(--pad-x); top: 128px; width: 640px; }
+.fo-year { margin-top: 20px; font-family: var(--f-head), sans-serif; font-weight: 700; font-size: calc(210px * var(--head-scale)); line-height: .9; letter-spacing: -0.04em; color: var(--navy); }
+.fo-head .lead { margin-top: 30px; }
+.fo-bridge { margin: 40px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font: 500 15px/1 var(--f-mono), monospace; letter-spacing: .1em; text-transform: uppercase; }
+.fo-bridge span { padding: 10px 14px; background: var(--white); border: 1px solid var(--line); color: var(--ink); }
+.fo-bridge i { font-style: normal; color: var(--burgundy); font-size: 22px; }
+.lbl.fcard::before, .lbl.fcard::after { display: none; }
+.lbl.fcard > div { display: block; white-space: normal; width: 330px; top: 0; bottom: auto; transform: translate(-50%, 26px); padding: 18px 20px; font-weight: 400; }
+.lbl.fcard em { display: inline-block; font: normal 600 12px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--navy); padding: 6px 8px; }
+.lbl.fcard em.g { background: #6E9A82; }
+.lbl.fcard b { display: block; margin: 12px 0 8px; font-family: var(--f-head), sans-serif; font-size: calc(24px * var(--head-scale) / 0.84); font-weight: 700; letter-spacing: -0.01em; }
+.lbl.fcard p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink2); }
+.s-found .lbl { opacity: 0; transition: opacity .8s var(--ease-io); }
+.s-found.is-active .lbl { opacity: 1; transition-delay: 2.2s; }
+
+/* ---------- 06 · Исходные данные ---------- */
+.da-head { position: absolute; left: var(--pad-x); top: 128px; width: 760px; }
+.da-nums { display: grid; grid-template-columns: auto auto auto; gap: 44px; margin-top: 36px; }
+.da-nums b { display: block; font-family: var(--f-head), sans-serif; font-weight: 700; font-size: calc(118px * var(--head-scale)); line-height: 1; letter-spacing: -0.04em; color: var(--navy); white-space: nowrap; }
+.da-nums div:first-child b { color: var(--burgundy); }
+.da-nums span { display: block; margin-top: 12px; font: 500 14px/1.3 var(--f-mono), monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tasks { margin: 70px 0 0; padding: 0; list-style: none; width: 640px; }
+.tasks li { display: grid; grid-template-columns: 56px 1fr; padding: 15px 0; border-top: 1px solid var(--line); font-size: 24px; color: var(--ink); }
+.tasks li b { font-family: var(--f-head), sans-serif; font-weight: 700; color: var(--burgundy); }
+.s-data .lbl { opacity: 0; transition: opacity .8s; }
+.s-data.is-active .lbl { opacity: 1; transition-delay: 2.4s; }
+
+/* ---------- 07 · Операции ---------- */
+.op-head { position: absolute; left: var(--pad-x); top: 108px; }
+.op-head .h-giant { font-size: calc(52px * var(--head-scale) / 0.84); margin-top: 16px; }
+.ops { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 238px; background: var(--white); border-top: 3px solid var(--navy); transition: opacity .7s var(--ease-io), transform .9s var(--ease-io); }
+.op-row { display: grid; grid-template-columns: 44px 86px 1fr 360px 22px 300px 22px 340px; align-items: start; padding: 9px 22px; border-bottom: 1px solid var(--line2); font-size: 18px; line-height: 1.3; position: relative; }
+.op-row::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--navy); }
+.op-row.is-on::after { animation: rule .9s var(--ease-out) forwards; }
+@keyframes rule { from { width: 0; opacity: 1; } 70% { width: 100%; opacity: 1; } to { width: 100%; opacity: 0; } }
+.op-th { font: 500 13px/1.3 var(--f-mono), monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--bg); border-bottom: 1.5px solid var(--navy); padding: 12px 22px; }
+.op-th .eqs { color: var(--burgundy); font-size: 18px; font-family: var(--f-head), sans-serif; text-align: center; }
+.op-row .n { font: 600 15px/1.6 var(--f-mono), monospace; color: var(--burgundy); }
+.op-row .dt { font: 500 15px/1.6 var(--f-mono), monospace; color: var(--muted); }
+.op-row .tx { padding-right: 18px; color: var(--ink); }
+.op-row .ch { display: flex; justify-content: space-between; gap: 10px; }
+.op-row .ch i { font-style: normal; color: var(--ink2); }
+.op-row .ch b { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.op-row .ch.key b { color: var(--burgundy); }
+.op-row .ch.none { color: #C5CAD2; }
+.op-row .cl { padding-right: 6px; }
+.s-ops .op-th { opacity: 0; }
+.s-ops.is-active .op-th { animation: rowin .5s var(--ease-out) both; animation-delay: calc(var(--in-delay) + .2s); }
+.s-ops[data-cur="2"] .ops.has-collapse { opacity: .08; transform: scale(.96); }
+.collapse { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 430px; display: flex; align-items: center; justify-content: center; gap: 34px; flex-wrap: wrap; z-index: 3; }
+.collapse .cb { padding: 26px 34px; background: var(--white); border-top: 3px solid var(--navy); min-width: 380px; }
+.collapse .cb span { display: block; font: 500 14px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.collapse .cb b { display: block; margin-top: 14px; font-family: var(--f-head), sans-serif; font-weight: 700; font-size: calc(54px * var(--head-scale) / 0.84); color: var(--navy); letter-spacing: -0.02em; }
+.collapse > i { font-style: normal; font-family: var(--f-head), sans-serif; font-size: 54px; color: var(--burgundy); }
+.collapse p { flex-basis: 100%; text-align: center; margin: 14px 0 0; font-size: 24px; color: var(--ink2); }
+
+/* ---------- 10 · Отчёт о прибыли ---------- */
+.pl-card { position: absolute; left: var(--pad-x); top: 312px; width: 1040px; bottom: 96px; }
+.pl-card .fs-row.total { margin-top: 10px; }
+.s-pl[data-cur="1"] .fs-row.total { background: var(--burgundy); color: #fff; }
+.s-pl[data-cur="1"] .fs-row.total .v { color: #fff; }
+.pl-side { position: absolute; left: 1220px; right: var(--pad-x); top: 330px; }
+.pl-side > div { padding: 22px 0; border-top: 1px solid var(--line); }
+.pl-side h3 { margin: 0 0 10px; font: 500 14px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--burgundy); }
+.pl-side p { margin: 0; font-size: 22px; line-height: 1.5; color: var(--ink2); }
+.pl-side b { color: var(--navy); }
+.s-pl .pl-card { opacity: 0; }
+.s-pl.is-active .pl-card { animation: rowin .8s var(--ease-out) both; animation-delay: var(--in-delay); }
+
+/* ---------- 11 / 13 · Водопады ---------- */
+.w-head, .b-head { position: absolute; left: var(--pad-x); top: 120px; width: 900px; }
+.w-head .h-giant, .b-head .h-giant { font-size: calc(62px * var(--head-scale)); margin-top: 22px; }
+.s-wf .call, .s-br .call { top: 130px; }
+.s-wf .lbl, .s-br .lbl { opacity: 0; }
+.s-wf.is-active .lbl:not([data-only]), .s-br.is-active .lbl:not([data-only]) { opacity: 1; transition-delay: calc(var(--in-delay) + 1.8s); }
+.s-wf .lbl[data-only].is-cur, .s-br .lbl[data-only].is-cur { opacity: 1; }
+.b-nums { position: absolute; left: var(--pad-x); top: 330px; display: flex; gap: 70px; }
+.b-nums span { display: block; font: 500 14px/1 var(--f-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.b-nums b { display: block; margin-top: 10px; font-family: var(--f-head), sans-serif; font-weight: 700; font-size: calc(78px * var(--head-scale)); letter-spacing: -0.03em; color: var(--navy); }
+.b-nums .neg b { color: var(--burgundy); }
+.call.low { top: auto !important; bottom: 120px; right: var(--pad-x); }
+
+/* ---------- 12 · ОДДС ---------- */
+.s-cf .fs-row { font-size: 21px; padding: 6px 0; }
+.s-cf .fs-row.sub { font-size: 21px; }
+.s-cf .fs-sec { margin-top: 10px; font-size: calc(18px * var(--head-scale) / 0.84); padding-bottom: 7px; }
+.s-cf .fs-row.total { font-size: 23px; padding: 12px 20px; }
+.s-cf .fs-col { padding: 12px 34px 16px; }
+.flows { position: absolute; left: 50%; top: 380px; width: 1180px; margin-left: -590px; padding: 34px 44px; background: var(--white); border-top: 3px solid var(--burgundy); z-index: 3; box-shadow: 0 30px 80px -40px rgba(37, 40, 45, .35); }
+.fl-row { display: grid; grid-template-columns: 260px 1fr 190px; align-items: center; gap: 20px; padding: 12px 0; font-size: 24px; }
+.fl-row .track { height: 22px !important; }
+.s-cf .fs-wrap { transition: opacity .6s var(--ease-io); }
+.s-cf[data-cur="1"] .fs-wrap { opacity: .12; }
+.fl-row .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy); }
+.fl-row.neg .v { color: var(--burgundy); }
+.fl-row .track { position: relative; height: 14px; }
+.fl-row .track::before { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 1px; background: var(--ink2); }
+.fl-row .track b { position: absolute; top: 0; height: 100%; width: 0; transition: width 1.1s var(--ease-out) .3s; }
+.fl-row.pos .track b, .fl-row.tot .track b { left: 50%; background: var(--navy); }
+.fl-row.neg .track b { right: 50%; background: var(--burgundy); }
+.flows.is-on .fl-row .track b { width: var(--w); }
+.fl-row.tot { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 8px; font-weight: 700; }
+
+/* ---------- 14 · Итоги ---------- */
+.e-head { position: absolute; left: var(--pad-x); top: 128px; width: 860px; }
+.concl { margin: 26px 0 0; padding: 0; list-style: none; }
+.concl li { display: grid; grid-template-columns: 52px 1fr; padding: 13px 0; border-top: 1px solid var(--line); font-size: 21px; line-height: 1.42; color: var(--ink); }
+.concl li b { font: 600 14px/1.9 var(--f-mono), monospace; color: var(--burgundy); }
+.concl em { font-style: normal; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.e-final { position: absolute; left: var(--pad-x); top: 250px; width: 1000px; }
+.e-line { margin: 0; font-family: var(--f-head), sans-serif; font-weight: 700; font-size: calc(84px * var(--head-scale)); line-height: 1.05; letter-spacing: var(--head-track); color: var(--ink); }
+.e-line em { font-style: normal; color: var(--burgundy); }
+.e-brand { display: flex; align-items: center; gap: 16px; margin-top: 60px; font: 600 22px/1 var(--f-mono), monospace; letter-spacing: .24em; text-transform: uppercase; }
+.e-brand i { width: 22px; height: 22px; background: var(--burgundy); }
+.e-thanks { margin-top: 26px; font-size: 20px; color: var(--muted); }
+
+/* ---------- 08 · компактная форма: длинный заголовок и 11 строк справа ---------- */
+.s-balance .f-head .h-giant { font-size: calc(62px * var(--head-scale)); }
+.s-balance .fs-row { font-size: 21px; padding: 5px 0; }
+.s-balance .fs-row .l small { font-size: 14px; margin-top: 1px; }
+.s-balance .fs-sec { margin-top: 10px; font-size: calc(18px * var(--head-scale) / 0.84); padding-bottom: 7px; }
+.s-balance .fs-row.total { font-size: 23px; padding: 12px 20px; }
+.s-balance .fs-col { padding: 12px 34px 16px; }
+.s-pl .pl-card .fs-row { font-size: 21px; padding: 5px 0; }
+.s-pl .pl-card .fs-row .l small { font-size: 14px; margin-top: 1px; }
+.s-pl .pl-card .fs-sec { margin-top: 6px; font-size: calc(18px * var(--head-scale) / 0.84); padding-bottom: 7px; }
+.s-pl .pl-card .fs-row.total { font-size: 23px; padding: 12px 20px; }
+.s-pl .pl-card { padding: 12px 34px 16px; }
+.op-row .tx small { display: block; margin-top: 2px; font-size: .78em; font-weight: 400; color: var(--muted); }

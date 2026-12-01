@@ -1,0 +1,165 @@
+/* =====================================================================
+   Active Surfaces · финансовая часть (модели A–E)
+   ===================================================================== */
+
+/* общие подписи шага */
+.w-cap { position: absolute; left: var(--pad-x); bottom: 104px; max-width: 760px; margin: 0; padding-left: 22px; border-left: 3px solid var(--burgundy); font-size: 24px; line-height: 1.45; color: var(--ink2); }
+.w-cap b { color: var(--ink); }
+.w-cap b.nv, .call b.nv { color: var(--navy); }
+.w-cap b.bg, .call b.bg { color: var(--burgundy); }
+
+/* подписи сбоку от объекта (для башен баланса) */
+.lbl.side::after, .lbl.side::before { display: none; }
+.lbl.side > div { transform: translate(18px, -50%); bottom: auto; top: 0; padding: 6px 10px; font-size: 18px; }
+.lbl.side > div small { font-size: 11px; }
+.lbl.gate > div { font-size: 18px; padding: 6px 10px; }
+.lbl.gate > div small { font-size: 11px; }
+
+/* ---------- 06 · модель A ---------- */
+.s-data .tasks-wrap, .s-data .da-sys { position: absolute; left: 0; top: 300px; width: 640px; }
+.s-data .tasks { margin-top: 0; }
+.da-sys { padding: 26px 30px; background: var(--white); border-top: 3px solid var(--burgundy); }
+.da-sys h3 { margin: 0 0 12px; font: 500 14px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--burgundy); }
+.da-sys p { margin: 0; font-size: 24px; line-height: 1.5; color: var(--ink2); }
+.da-sys b { color: var(--navy); font-weight: 600; }
+.lbl.sec > div { font-size: 17px; padding: 7px 12px 7px 8px; transform: translate(-10%, -40px); }
+.lbl.sec::after { height: 34px; }
+
+/* ---------- 08 · баланс: подписи и уровень ---------- */
+.s-balance .lbl { opacity: 0; }
+.s-balance .lbl[data-only].is-cur { opacity: 1; transition-delay: 2.6s; }
+.s-balance[data-cur="3"] .lbl[data-only].is-cur { transition-delay: .2s; }
+.s-balance .lbl[data-a="lvl"].is-cur { transition-delay: 1.4s !important; }
+
+/* ---------- 09 · фокус на страховке ---------- */
+.s-assets[data-cur="3"] .al-row[data-focus="3"]::before { opacity: 1; }
+.s-assets[data-cur="3"] .al-row[data-focus="3"] .bar b { background: var(--burgundy); opacity: .9; }
+.s-assets .lbl[data-only] { opacity: 0; }
+.s-assets .lbl[data-only].is-cur { opacity: 1; }
+
+/* ---------- 10 · форма → конвейер ---------- */
+.s-pl .pl-side { transition: opacity .5s var(--ease-io); }
+
+/* ---------- 11 · конвейер + точный водопад ---------- */
+.wf2d { position: absolute; left: var(--pad-x); top: 300px; width: 560px; padding: 18px 20px 12px; background: var(--white); border-top: 3px solid var(--navy); }
+.wf2d svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wf2d rect { fill: #EAF3F6; stroke: var(--navy); stroke-width: 1; opacity: .22; transition: opacity .6s var(--ease-io); }
+.wf2d rect.n { fill: #FBEFF3; stroke: var(--burgundy); stroke-dasharray: 4 3; }
+.wf2d rect.e { fill: var(--burgundy); stroke: var(--burgundy); }
+.wf2d line { stroke: var(--ink2); stroke-width: 1; }
+.wf2d text { font: 500 12px var(--f-mono), monospace; fill: var(--muted); text-anchor: middle; }
+.wf2d p { margin: 6px 0 0; font: 500 13px/1.4 var(--f-mono), monospace; letter-spacing: .04em; color: var(--muted); }
+.s-wf[data-cur="0"] .wf2d rect[data-s="0"],
+.s-wf[data-cur="1"] .wf2d rect:is([data-s="0"], [data-s="1"]),
+.s-wf[data-cur="2"] .wf2d rect:is([data-s="0"], [data-s="1"], [data-s="2"]),
+.s-wf[data-cur="3"] .wf2d rect { opacity: 1; }
+.s-wf .lbl.gate { opacity: 0; }
+.s-wf.is-active .lbl.gate { opacity: 1; transition-delay: calc(var(--in-delay) + 1.2s); }
+.s-wf .lbl[data-only].is-cur { opacity: 1; }
+.s-wf .call .big { margin: 6px 0 4px; }
+
+/* ---------- 12 · ОДДС → каналы ---------- */
+.s-cf .fs-wrap, .s-cf[data-cur="1"] .fs-wrap { opacity: 1; }
+.s-cf .lbl { opacity: 0; transition: opacity .6s var(--ease-io); }
+.s-cf .lbl.is-on { opacity: 1; transition-delay: 2.4s; }
+.s-cf[data-cur="2"] .lbl.is-on, .s-cf[data-cur="3"] .lbl.is-on { transition-delay: 0s; }
+
+/* ---------- 13 · две системы ---------- */
+.s-br .lbl:not([data-only]) { opacity: 0; }
+.s-br.is-active .lbl:not([data-only]) { opacity: 1; transition-delay: calc(var(--in-delay) + 1.8s); }
+.s-br .call.low { width: 620px; }
+.s-br .recon { margin-top: 10px !important; font: 600 18px/1.5 var(--f-body); font-variant-numeric: tabular-nums; color: var(--navy) !important; }
+
+/* ---------- 14 · три отчёта ---------- */
+.e-rep { position: absolute; left: var(--pad-x); top: 128px; width: 900px; }
+.e-rep .e-line { margin-top: 26px; font-size: calc(72px * var(--head-scale)); }
+.s-end .lbl[data-only] { opacity: 0; }
+.s-end .lbl[data-only].is-cur { opacity: 1; transition-delay: 2.6s; }
+
+/* выводы: номер слева, текст с суммами одной строкой */
+.concl li { display: block; position: relative; padding-left: 52px; }
+.concl li b { position: absolute; left: 0; top: 13px; }
+
+/* =====================================================================
+   Смысловая иерархия финансовых слайдов:
+   заголовок → тезис → модель → пояснения → итог
+   ===================================================================== */
+.thesis { position: absolute; left: var(--pad-x); width: 700px; margin: 0; font-family: var(--f-head), sans-serif; font-weight: 600; font-size: calc(33px * var(--head-scale) / 0.84); line-height: 1.24; letter-spacing: -0.012em; color: var(--ink); }
+.thesis em { font-style: normal; color: var(--navy); }
+.thesis em.bg { color: var(--burgundy); }
+.thesis em span { white-space: nowrap; }
+.thesis[data-only] { transform: translateY(14px); transition: opacity .6s var(--ease-io), transform .9s var(--ease-out); }
+.thesis[data-only].is-cur { transform: none; transition-delay: .35s; }
+.thesis.concl { font-size: calc(36px * var(--head-scale) / 0.84); }
+
+/* итоговый акцент (не карточка, а типографика) */
+.result { position: absolute; left: var(--pad-x); top: 500px; width: 680px; }
+.result > b { display: block; font-family: var(--f-head), sans-serif; font-weight: 700; font-size: calc(170px * var(--head-scale)); line-height: .9; letter-spacing: -0.04em; color: var(--burgundy); }
+.result > span { display: block; margin-top: 14px; font: 600 15px/1 var(--f-mono), monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--burgundy); }
+.result p { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 23px; line-height: 1.45; color: var(--ink2); }
+.result p em { font-style: normal; font-weight: 700; color: var(--burgundy); }
+.result[data-only] { transform: translateY(18px); transition: opacity .6s var(--ease-io), transform 1s var(--ease-out); }
+.result[data-only].is-cur { transform: none; transition-delay: 1.6s; }
+
+/* легенда: пояснения в левой колонке, связанные номерами с объектами модели */
+.legend { position: absolute; left: var(--pad-x); width: 680px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.legend li { position: relative; display: grid; grid-template-columns: 52px 1fr; padding: 14px 0 14px; border-top: 1px solid var(--line); }
+.legend li::before { content: ""; position: absolute; left: -22px; top: 16px; bottom: 16px; width: 4px; background: var(--burgundy); opacity: 0; transition: opacity .5s; }
+.legend i { font: normal 600 15px/1.6 var(--f-mono), monospace; color: var(--burgundy); }
+.legend b { display: block; font-size: 23px; font-weight: 700; color: var(--ink); }
+.legend b span { color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.legend p { margin: 5px 0 0; font-size: 19px; line-height: 1.42; color: var(--ink2); }
+
+/* подписи-номера и пояснения у объектов */
+.lbl.num > div span, .lbl.note > div span { font: inherit; background: none; color: inherit; padding: 0; letter-spacing: inherit; }
+.lbl.num > div > span:first-child { font: 600 13px/1 var(--f-mono), monospace; color: #fff; background: var(--burgundy); padding: 5px 7px; }
+.lbl.num > div { gap: 10px; }
+.lbl.note > div { display: block; white-space: normal; width: 310px; padding: 12px 16px 13px; }
+.lbl.note > div small { display: block; font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--burgundy); }
+.lbl.note > div b { display: block; margin-top: 7px; font-size: 22px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.lbl.note > div p { margin: 5px 0 0; font-size: 16px; font-weight: 400; line-height: 1.4; color: var(--ink2); }
+.lbl.note.key > div { background: var(--burgundy); border-color: var(--burgundy); }
+.lbl.note.key > div small, .lbl.note.key > div b, .lbl.note.key > div p { color: #fff; }
+.lbl.big > div { padding: 12px 18px; }
+.lbl.big > div b { font-size: 34px; }
+.lbl.big > div b span { font: inherit; background: none; color: inherit; padding: 0; }
+
+/* ---------- 11 · синхронизация с конвейером ---------- */
+.s-wf .lbl.note[data-only].is-cur { transition-delay: .7s; }
+.s-wf[data-cur="1"] .lbl.note[data-only="1"].is-cur { transition-delay: 1.9s; }
+.s-wf[data-cur="3"] .lbl.note.is-cur { transition-delay: 1.8s; }
+.s-wf .lbl.gate > div { transition: background .45s var(--ease-io), border-color .45s; }
+.s-wf .lbl.gate > div small, .s-wf .lbl.gate > div b { transition: color .45s var(--ease-io); }
+.lbl.gate.lit > div, .s-wf[data-cur="1"] .lbl.gate[data-a="cg1"] > div,
+.s-wf[data-cur="2"] .lbl.gate > div, .s-wf[data-cur="3"] .lbl.gate > div { background: #FBEFF3; border-color: var(--burgundy); }
+.s-wf[data-cur="1"] .lbl.gate[data-a="cg1"] > div { transition-delay: 1.1s; }
+.s-wf[data-cur="2"] .lbl.gate[data-a="cg2"] > div { transition-delay: 1.6s; }
+.s-wf[data-cur="2"] .lbl.gate[data-a="cg3"] > div { transition-delay: 2.3s; }
+.s-wf[data-cur="2"] .lbl.gate[data-a="cg4"] > div { transition-delay: 2.8s; }
+.s-wf[data-cur="2"] .lbl.gate[data-a="cg5"] > div { transition-delay: 3.4s; }
+.s-wf .wf2d { top: 500px; }
+
+/* ---------- 12 · пояснения потоков появляются вместе с каналами ---------- */
+.s-cf .legend li:nth-child(1).is-on { transition-delay: 1.4s; }
+.s-cf .legend li:nth-child(2).is-on { transition-delay: 2.0s; }
+.s-cf .legend li:nth-child(3).is-on { transition-delay: 2.6s; }
+.s-cf[data-cur="2"] .legend li::before { opacity: 1; }
+.s-cf[data-cur="2"] .legend li:nth-child(1)::before { transition-delay: .3s; }
+.s-cf[data-cur="2"] .legend li:nth-child(2)::before { transition-delay: 1.3s; }
+.s-cf[data-cur="2"] .legend li:nth-child(3)::before { transition-delay: 2.3s; }
+.s-cf .lbl[data-only] { opacity: 0; }
+.s-cf .lbl[data-only].is-cur { opacity: 1; transition-delay: 2.4s; }
+.s-cf[data-cur="2"] .legend li, .s-cf[data-cur="3"] .legend li { transition-delay: 0s; }
+
+/* ---------- 13 · активный фактор ---------- */
+.s-br[data-cur="1"] .legend li:nth-child(1)::before,
+.s-br[data-cur="2"] .legend li:nth-child(2)::before,
+.s-br[data-cur="3"] .legend li:nth-child(3)::before { opacity: 1; }
+.s-br .legend li.is-on { transition-delay: .9s; }
+.recon-line { position: absolute; left: var(--pad-x); top: 935px; width: 760px; margin: 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.recon-line b { color: var(--navy); font-weight: 600; font-variant-numeric: tabular-nums; }
+.s-br .lbl.num { opacity: 0; }
+.s-br.is-active .lbl.num { opacity: 1; transition-delay: calc(var(--in-delay) + 2.2s); }
+
+.s-br .recon-line { font-size: 19px; color: var(--ink2); padding-top: 16px; border-top: 1px solid var(--line); }
+.s-br .thesis.concl { width: 720px; }

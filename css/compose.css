@@ -1,0 +1,380 @@
+/* =====================================================================
+   Active Surfaces · композиционная система
+   Отказ от схемы «текст в левой колонке — модель справа». Камера
+   строит кадр, а текст занимает свободные зоны вокруг модели:
+   по бокам, сверху, снизу, вокруг или на переднем плане.
+   Ритм: центральная модель → широкая сцена → симметрия → текстовая
+   пауза → аналитический слайд → полноэкранная сцена.
+   ===================================================================== */
+
+/* ---------- варианты подписей у объектов ---------- */
+.lbl.below::after { bottom: auto; top: 4px; }
+.lbl.below > div { bottom: auto; top: 0; transform: translate(-50%, 46px); }
+.lbl.side-l::after, .lbl.side-l::before, .lbl.side-r::after, .lbl.side-r::before { display: none; }
+.lbl.side-l > div { bottom: auto; top: 0; transform: translate(calc(-100% - 20px), -50%); }
+.lbl.side-r > div { bottom: auto; top: 0; transform: translate(20px, -50%); }
+.lbl.side-l > div::after, .lbl.side-r > div::after { content: ""; position: absolute; top: 50%; width: 14px; height: 1px; background: var(--navy); }
+.lbl.side-l > div::after { right: -15px; }
+.lbl.side-r > div::after { left: -15px; }
+
+/* ---------- 02 · здание в центре, тезисы по обе стороны ---------- */
+.s-lim .l-head { width: 900px; }
+.s-lim .pts { position: static; }
+.s-lim .pts li { position: absolute; top: 660px; width: 470px; }
+.s-lim .pts li:nth-child(1) { left: var(--pad-x); }
+.s-lim .pts li:nth-child(2) { right: var(--pad-x); }
+
+/* ---------- 03 · панель в центре с пояснениями вокруг ---------- */
+.s-demo .d-head { width: 820px; }
+.s-demo .lead { position: absolute; left: 1290px; top: 40px; width: 390px; margin: 0; font-size: 23px; }
+.s-demo .lead, .s-demo .d-tail { transition: opacity .6s var(--ease-io); }
+.s-demo .cap { left: auto; right: var(--pad-x); bottom: auto; top: 380px; width: 390px; }
+.s-demo .states { width: 820px; }
+.s-demo[data-cur="4"] .lead, .s-demo[data-cur="4"] .states { opacity: 0; }
+.s-demo .lbl.note { opacity: 0; }
+.s-demo .lbl.note.is-cur { opacity: 1; transition-delay: 1.8s; }
+
+/* ---------- 04 · широкая линия: заголовок слева сверху, пояснение справа сверху ---------- */
+.ln-cap { left: auto; right: var(--pad-x); top: 150px; width: 640px; }
+
+/* ---------- 05 · симметрия: год слева, текст справа, портреты в центре ---------- */
+.s-found .fo-head .lead { position: absolute; left: 1180px; top: 30px; width: 500px; margin: 0; }
+.s-found .fo-bridge { position: absolute; left: 1180px; top: 236px; width: 520px; margin: 0; }
+
+/* ---------- 06 · текстовая пауза: схема — небольшой элемент справа снизу ---------- */
+.s-data .da-head { width: 1000px; }
+
+/* ---------- 07 · шкала года над таблицей ---------- */
+.op-head { top: 96px; }
+.op-head .h-giant { font-size: calc(40px * var(--head-scale) / 0.84); margin-top: 12px; }
+.ops { top: 470px; }
+.op-row { padding: 6px 22px; }
+.op-th { padding: 9px 22px; }
+.collapse { top: 560px; }
+.lbl.mon::after, .lbl.mon::before, .lbl.opn::after, .lbl.opn::before { display: none; }
+.lbl.mon > div { transform: translate(-50%, 20px); bottom: auto; top: 0; padding: 0; background: none; border: 0; font: 500 13px/1 var(--f-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lbl.opn > div { transform: translate(-50%, -10px); padding: 3px 6px; font: 600 13px/1 var(--f-mono), monospace; color: var(--navy); border-color: var(--line); }
+.lbl.opn.key > div { color: #fff; background: var(--burgundy); border-color: var(--burgundy); }
+.s-ops .lbl.opn { opacity: 0; }
+.s-ops .lbl.opn.is-cur { opacity: 1; transition-delay: .9s; }
+
+/* ---------- 08 · баланс: модель в центре, подписи по обе стороны ---------- */
+.s-balance .thesis { width: 640px; }
+
+/* ---------- 09 · активы в центре: список слева, пояснения справа ---------- */
+.s-assets .a-head { width: 1100px; }
+.s-assets .h-giant { font-size: calc(46px * var(--head-scale) / 0.84); }
+.al { width: 470px; top: 440px; }
+.al-row { grid-template-columns: 1fr auto 64px; gap: 10px; font-size: 19px; }
+.al-row .p { font-size: 14px; }
+.s-assets .call { top: 420px; width: 430px; }
+
+/* ---------- 11 · конвейер сверху на всю ширину, текст снизу ---------- */
+.s-wf .w-head { width: 1700px; }
+.s-wf .w-head .h-giant { font-size: calc(54px * var(--head-scale)); }
+.s-wf .thesis { top: 760px !important; width: 600px; font-size: calc(28px * var(--head-scale) / 0.84); }
+.s-wf .wf2d { left: 780px; top: 752px !important; width: 500px; padding: 12px 16px 8px; }
+.s-wf .wf2d svg { height: 150px; }
+.s-wf .result { left: auto; right: var(--pad-x); top: 740px; width: 470px; }
+.s-wf .result > b { font-size: calc(112px * var(--head-scale)); }
+.s-wf .result p { font-size: 19px; margin-top: 14px; padding-top: 12px; }
+
+/* ---------- 12 · звезда: узел в центре, пояснения у концов каналов ---------- */
+.s-cf .thesis { width: 560px; }
+.s-cf .lbl.note { opacity: 0; }
+.s-cf .lbl.note.is-on { opacity: 1; }
+.s-cf .lbl.note[data-a="chOp"].is-on { transition-delay: 1.5s; }
+.s-cf .lbl.note[data-a="chInv"].is-on { transition-delay: 2.1s; }
+.s-cf .lbl.note[data-a="chFin"].is-on { transition-delay: 2.7s; }
+.s-cf[data-cur="2"] .lbl.note.is-on, .s-cf[data-cur="3"] .lbl.note.is-on { transition-delay: 0s; }
+
+/* ---------- 13 · две конструкции по краям, причины между ними ---------- */
+.s-br .b-head { width: 900px; }
+.thesis.t-right { top: 150px !important; left: auto; right: var(--pad-x); width: 560px; text-align: right; }
+.thesis.t-bottom { top: auto !important; bottom: 160px; left: var(--pad-x); width: 1100px; }
+.s-br .recon-line { top: auto !important; bottom: 110px; left: var(--pad-x); width: 1200px; border-top: 0; padding-top: 0; }
+.s-br .lbl.big > div b { font-size: 40px; }
+.s-br .lbl[data-only] { opacity: 0; }
+.s-br .lbl[data-only].is-cur { opacity: 1; transition-delay: .9s; }
+.s-br[data-cur="4"] .lbl.note > div { width: 260px; }
+.s-br[data-cur="4"] .lbl.note > div p { display: none; }
+
+/* ---------- 14 · полноэкранное здание + нижняя панель выводов ---------- */
+.e-strip { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 100px; }
+.e-strip ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 18px 0 0; padding: 0; list-style: none; background: rgba(255, 255, 255, .92); border-top: 3px solid var(--navy); }
+.e-strip li { padding: 18px 22px 20px; border-left: 1px solid var(--line); }
+.e-strip li:first-child { border-left: 0; }
+.e-strip li b { display: block; font: 600 13px/1 var(--f-mono), monospace; color: var(--burgundy); }
+.e-strip li em { display: block; margin-top: 10px; font-style: normal; font-family: var(--f-head), sans-serif; font-weight: 700; font-size: calc(30px * var(--head-scale) / 0.84); color: var(--navy); white-space: nowrap; }
+.e-strip li span { display: block; margin-top: 8px; font-size: 17px; line-height: 1.4; color: var(--ink2); }
+.e-strip li span i { font-style: normal; font-weight: 700; color: var(--navy); }
+
+/* ---------- 11 · нижняя полоса: тезис | пояснение шага | водопад или итог ---------- */
+.s-wf .thesis { top: 752px !important; width: 560px; font-size: calc(27px * var(--head-scale) / 0.84); }
+.s-wf .wcap { position: absolute; left: 740px; top: 752px; width: 470px; padding-top: 14px; border-top: 3px solid var(--burgundy); }
+.s-wf .wcap small { display: block; font: 500 13px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--burgundy); }
+.s-wf .wcap p { margin: 10px 0 0; font-size: 22px; line-height: 1.45; color: var(--ink2); }
+.s-wf .wcap b { color: var(--ink); font-weight: 700; white-space: nowrap; }
+.s-wf .wf2d { left: auto !important; right: var(--pad-x); top: 752px !important; width: 470px; }
+.s-wf .result { left: auto; right: var(--pad-x); top: 738px; width: 470px; }
+.s-wf .result > b { font-size: calc(104px * var(--head-scale)); }
+.s-wf .lbl.tag[data-only] { opacity: 0; }
+.s-wf .lbl.tag[data-only].is-cur { opacity: 1; transition-delay: .9s; }
+.s-wf[data-cur="1"] .lbl.tag[data-only="1"].is-cur { transition-delay: 1.9s; }
+
+/* ---------- нижняя полоса по образцу слайда 11: тезис | шаг | точные цифры или итог (12, 13) ---------- */
+.band .thesis { top: 752px !important; left: var(--pad-x); width: 560px; font-size: calc(27px * var(--head-scale) / 0.84); }
+.band .wcap { position: absolute; left: 740px; top: 752px; width: 470px; padding-top: 14px; border-top: 3px solid var(--burgundy); }
+.band .wcap small { display: block; font: 500 13px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--burgundy); }
+.band .wcap p { margin: 10px 0 0; font-size: 22px; line-height: 1.45; color: var(--ink2); }
+.band .wcap b { color: var(--ink); font-weight: 700; white-space: nowrap; }
+.band .wf2d { left: auto !important; right: var(--pad-x); top: 752px !important; width: 470px; padding: 12px 16px 8px; }
+.band .wf2d svg { height: 150px; }
+.band .result { left: auto; right: var(--pad-x); top: 738px; width: 470px; }
+.band .result > b { font-size: calc(88px * var(--head-scale)); white-space: nowrap; }
+.band .result p { font-size: 19px; margin-top: 14px; padding-top: 12px; }
+.band .lbl.live > div b { min-width: 5.2em; display: inline-block; text-align: right; }
+
+/* 12 · краткая таблица чистых потоков справа */
+.cfm { position: absolute; right: var(--pad-x); top: 752px; width: 470px; padding: 12px 18px 10px; background: var(--white); border-top: 3px solid var(--navy); }
+.cfm small { display: block; margin-bottom: 6px; font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cfm .r { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 19px; }
+.cfm .r b { font-variant-numeric: tabular-nums; color: var(--burgundy); }
+.cfm .r b.p { color: var(--navy); }
+.s-cf.band .lbl.is-on { transition-delay: 1.2s; }
+.s-cf.band[data-cur="1"] .lbl.is-on { transition-delay: 2.6s; }
+
+/* 13 · заголовок в одну строку, подсветка точного моста по шагам */
+.s-br.band .b-head { width: 1700px; }
+.s-br.band .b-head .h-giant { font-size: calc(54px * var(--head-scale)); }
+.s-br .wf2d rect { opacity: .22; }
+.s-br[data-cur="0"] .wf2d rect[data-s="0"],
+.s-br[data-cur="1"] .wf2d rect:is([data-s="0"], [data-s="1"]),
+.s-br[data-cur="2"] .wf2d rect:is([data-s="0"], [data-s="1"], [data-s="2"]),
+.s-br[data-cur="3"] .wf2d rect:is([data-s="0"], [data-s="1"], [data-s="2"], [data-s="3"]) { opacity: 1; }
+.s-br .lbl.zero > div { padding: 4px 8px; }
+.s-br .lbl.zero > div b { font-size: 16px; color: var(--muted); }
+.band .result > span { margin-top: 20px; }
+
+/* ---------- 13 · айсберг: «над водой» слева сверху, «под водой» слева снизу, поправки справа ---------- */
+.s-ice .b-head { width: 1700px; }
+.s-ice .b-head .h-giant { font-size: calc(54px * var(--head-scale)); }
+.s-ice .ice-top, .s-ice .ice-bot { position: absolute; left: var(--pad-x); width: 440px; }
+.s-ice .ice-top { top: 300px; }
+.s-ice .ice-bot { top: 600px; }
+.s-ice .ice-top small, .s-ice .ice-bot small { display: block; padding-top: 12px; border-top: 3px solid var(--navy); font: 500 13px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+.s-ice .ice-bot small { border-color: #9FC3D3; color: #4E7F96; }
+.s-ice .ice-top p { margin: 14px 0 0; font-family: var(--f-head), sans-serif; font-weight: 600; font-size: calc(30px * var(--head-scale) / 0.84); line-height: 1.22; color: var(--ink); }
+.s-ice .ice-top p em { font-style: normal; color: var(--navy); white-space: nowrap; }
+.s-ice .ice-bot p { margin: 12px 0 0; font-size: 21px; line-height: 1.45; color: var(--ink2); }
+.s-ice .ice-res { left: var(--pad-x); top: 600px; width: 460px; }
+.s-ice .ice-res > b { font-size: calc(88px * var(--head-scale)); white-space: nowrap; }
+.s-ice .ice-res > span { margin-top: 20px; }
+.s-ice .ice-res p { font-size: 19px; margin-top: 14px; padding-top: 12px; }
+.ice-list { position: absolute; right: var(--pad-x); top: 270px; width: 430px; margin: 0; padding: 0; list-style: none; }
+.ice-list li { display: grid; grid-template-columns: 44px 1fr; gap: 0 12px; padding: 12px 0 13px; border-top: 1px solid var(--line); }
+.ice-list li > i { font: 600 13px/1.6 var(--f-mono), monospace; font-style: normal; color: var(--burgundy); }
+.ice-list li > i.p { color: var(--navy); }
+.ice-list small { display: block; font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ice-list b { display: block; margin-top: 6px; font: 700 26px/1 var(--f-body); font-variant-numeric: tabular-nums; color: var(--burgundy); }
+.ice-list li > i.p + div b { color: var(--navy); }
+.ice-list p { margin: 6px 0 0; font-size: 17px; line-height: 1.4; color: var(--ink2); }
+.ice-list li.is-on { opacity: .42; }
+.s-ice[data-cur="1"] .ice-list li:nth-child(1), .s-ice[data-cur="2"] .ice-list li:nth-child(2),
+.s-ice[data-cur="3"] .ice-list li:nth-child(3), .s-ice[data-cur="4"] .ice-list li:nth-child(4), .s-ice[data-cur="5"] .ice-list li.is-on { opacity: 1; }
+.s-ice .lbl { opacity: 0; transition: opacity .5s var(--ease-io); }
+.s-ice .lbl.is-on { opacity: 1; transition-delay: 1.2s; }
+.s-ice[data-cur="1"] .lbl.is-on { transition-delay: 2.4s; }
+.lbl.badge::after, .lbl.badge::before { display: none; }
+.lbl.badge > div { transform: translate(10px, -50%); bottom: auto; top: 0; padding: 3px 7px; font: 600 13px/1 var(--f-mono), monospace; color: #fff; background: var(--burgundy); border: 0; }
+.lbl.badge.p > div { background: var(--navy); }
+
+.s-ice .ice-top { position: absolute; left: var(--pad-x); top: 300px; width: 450px; margin: 0; padding-top: 16px; border-top: 3px solid var(--navy); font-family: var(--f-head), sans-serif; font-weight: 600; font-size: calc(27px * var(--head-scale) / 0.84); line-height: 1.25; color: var(--ink); }
+.s-ice .ice-top em { font-style: normal; color: var(--navy); white-space: nowrap; }
+
+/* ---------- 12 · каналы: тезис сверху, пояснения у концов каналов справа ---------- */
+.s-cf .cf-top { top: 292px !important; width: 820px; font-size: calc(27px * var(--head-scale) / 0.84); }
+.s-cf .lbl.note > div { width: 400px; }
+.s-cf .lbl.note > div b { color: var(--burgundy); }
+.s-cf .lbl.note > div b.p { color: var(--navy); }
+.s-cf .lbl.note.is-on { transition-delay: 1.4s; }
+.s-cf[data-cur="1"] .lbl.is-on { transition-delay: 2.6s; }
+.s-cf[data-cur="2"] .lbl.note[data-step="1"], .s-cf[data-cur="3"] .lbl.note:is([data-step="1"], [data-step="2"]) { opacity: .5; transition-delay: 0s; }
+
+/* ---------- 07 · профиль баланса: легенда слева, лента по году, таблица ниже ---------- */
+.s-ops .ops { top: 500px; }
+.s-ops .op-row { padding: 4px 22px; font-size: 17px; line-height: 1.22; }
+.tl-legend { position: absolute; left: var(--pad-x); top: 196px; width: 300px; }
+.tl-legend .g { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 10px 0 12px; border-top: 2px solid var(--navy); }
+.tl-legend .g + .g { margin-top: 18px; border-color: var(--burgundy); }
+.tl-legend small { flex-basis: 100%; font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.tl-legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; color: var(--ink2); }
+.tl-legend i { width: 16px; height: 11px; background: var(--c); border: 1px solid var(--navy); }
+.tl-legend i.r { border-color: var(--burgundy); }
+.tl-legend i.d { border-style: dashed; }
+.s-ops .lbl.live > div b { min-width: 5.2em; display: inline-block; text-align: right; }
+.s-ops[data-cur="2"] .ops.has-collapse { opacity: 0; }
+
+/* ---------- 07 · лента обменов: счётчик уравнения, подписи сцен, приглушение прошлого ---------- */
+.eqc { position: absolute; right: var(--pad-x); top: 112px; }
+.eqc .eq-row { position: absolute; right: 0; top: 0; display: flex; align-items: flex-end; gap: 14px; white-space: nowrap; }
+.eqc .eq-row span small { display: block; font: 500 11px/1 var(--f-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.eqc .eq-row span b { display: block; margin-top: 6px; font: 700 26px/1 var(--f-body); font-variant-numeric: tabular-nums; color: var(--navy); }
+.eqc .eq-row i { font-style: normal; font: 600 24px/1 var(--f-head); color: var(--burgundy); padding-bottom: 2px; }
+.s-ops .lbl.ex > div { font-size: 19px; padding: 6px 10px; }
+.s-ops .lbl.ex > div small { font-size: 11px; }
+.s-ops .lbl.ex { opacity: 0; transition: opacity .5s var(--ease-io); }
+.s-ops .lbl.ex.is-cur { opacity: 1; transition-delay: 1.4s; }
+.s-ops[data-cur="1"] .lbl.ex.is-cur[data-g="0"], .s-ops[data-cur="2"] .lbl.ex.is-cur:is([data-g="0"], [data-g="1"]) { opacity: .32; transition-delay: 0s; }
+.s-ops[data-cur="1"] .op-row[data-step="0"], .s-ops[data-cur="2"] .op-row:is([data-step="0"], [data-step="1"]) { opacity: .45; }
+.s-ops .op-row { transition: opacity .6s var(--ease-io), transform .6s var(--ease-out); }
+.lbl.mon.thin { display: none; }
+
+
+/* ---------- 08 · подписи столбиками по сторонам башен ---------- */
+.s-balance .bal-th { top: 300px !important; left: var(--pad-x); width: 760px; font-size: calc(27px * var(--head-scale) / 0.84); }
+.lcols { position: absolute; inset: 0; pointer-events: none; }
+.lcols .leaders { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+.lcols .leaders path { fill: none; stroke: var(--navy); stroke-width: 1; opacity: .7; }
+.lc { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.lc small, .lc b { position: absolute; white-space: nowrap; }
+.lc small { top: -22px; font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lc b { top: -4px; font: 700 22px/1 var(--f-body); font-variant-numeric: tabular-nums; color: var(--navy); }
+.lc.l small, .lc.l b { right: 0; text-align: right; }
+.lc.r small, .lc.r b { left: 0; }
+.lc.neg b { color: var(--burgundy); }
+.s-balance .lcols { opacity: 0; transition: opacity .6s var(--ease-io); }
+.s-balance .lcols.is-cur { opacity: 1; transition-delay: 2.4s; }
+.s-balance[data-cur="3"] .lcols.is-cur { transition-delay: 0s; }
+
+/* ---------- 09 · полка: подписи под предметами, пояснения над ними, итог справа ---------- */
+.s-assets .lbl.cap::after, .s-assets .lbl.cap::before { display: none; }
+.s-assets .lbl.cap > div { bottom: auto; top: 0; transform: translate(-50%, 14px); flex-direction: column; align-items: center; gap: 5px; padding: 0; background: none; border: 0; }
+.s-assets .lbl.cap small { font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.s-assets .lbl.cap b { font: 700 24px/1 var(--f-body); font-variant-numeric: tabular-nums; color: var(--navy); }
+.s-assets .lbl.cap i { font: 500 14px/1 var(--f-mono), monospace; font-style: normal; color: var(--muted); }
+.s-assets .lbl.cap { opacity: 0; }
+.s-assets.is-active .lbl.cap { opacity: 1; transition-delay: calc(var(--in-delay) + 2.2s); }
+.s-assets .lbl.note > div { width: 300px; white-space: normal; }
+.s-assets .lbl.note > div p { margin: 0; font-size: 17px; font-weight: 400; line-height: 1.4; color: var(--ink2); }
+.s-assets .lbl.note > div b { display: block; margin-bottom: 6px; }
+.s-assets .lbl.note { opacity: 0; }
+.s-assets .lbl.note.is-cur { opacity: 1; transition-delay: 1s; }
+.s-assets .as-res { left: auto; right: var(--pad-x); top: 150px; width: 520px; }
+.s-assets .as-res > b { font-size: calc(110px * var(--head-scale)); }
+.s-assets .as-res p { font-size: 19px; }
+.s-assets .as-res > span { margin-top: 20px; }
+
+
+/* ---------- 06 · путь задания: этапы в ряд, задания под этапами ---------- */
+.s-data .lbl.rdcap::after, .s-data .lbl.rdcap::before { display: none; }
+.s-data .lbl.rdcap > div { bottom: auto; top: 0; transform: translate(-50%, 18px); width: 300px; white-space: normal; display: block; padding: 14px 0 0; background: none; border: 0; border-top: 3px solid var(--navy); font-size: 21px; font-weight: 500; line-height: 1.35; color: var(--ink); text-align: left; }
+.s-data .lbl.rdcap > div b { display: block; margin-bottom: 8px; font-family: var(--f-head), sans-serif; font-size: 28px; font-weight: 700; color: var(--burgundy); }
+.s-data .lbl.rdcap { opacity: 0; transition: opacity .6s var(--ease-io); }
+.s-data .lbl.rdcap.is-on { opacity: .45; }
+.s-data[data-cur="1"] .lbl.rdcap[data-step="1"], .s-data[data-cur="2"] .lbl.rdcap[data-step="2"],
+.s-data[data-cur="3"] .lbl.rdcap[data-step="3"], .s-data[data-cur="4"] .lbl.rdcap[data-step="4"] { opacity: 1; transition-delay: 1s; }
+
+
+/* ---------- 06 · заголовок → строка данных → путь задания ---------- */
+.s-data .da-head { top: 96px; width: 1700px; }
+.s-data .da-head .h-giant { margin-top: 16px; font-size: calc(54px * var(--head-scale)); }
+.da-line { display: flex; align-items: baseline; gap: 22px; margin-top: 30px; }
+.da-line span { display: flex; align-items: baseline; gap: 12px; font: 500 15px/1 var(--f-mono), monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.da-line b { font-family: var(--f-head), sans-serif; font-weight: 700; font-size: calc(44px * var(--head-scale) / 0.84); letter-spacing: -0.02em; text-transform: none; color: var(--navy); }
+.da-line b.bg { color: var(--burgundy); }
+.da-line i { font-style: normal; font-size: 28px; color: var(--line); }
+
+
+/* 06 · этапы раскрываются сами, по таймеру: подписи — следом за своими предметами */
+.s-data .lbl.rdcap { opacity: 0; }
+.s-data.is-active .lbl.rdcap { opacity: 1; }
+.s-data.is-active .lbl.rdcap[data-n="1"] { transition-delay: calc(var(--in-delay) + 1.25s); }
+.s-data.is-active .lbl.rdcap[data-n="2"] { transition-delay: calc(var(--in-delay) + 2.15s); }
+.s-data.is-active .lbl.rdcap[data-n="3"] { transition-delay: calc(var(--in-delay) + 3.05s); }
+.s-data.is-active .lbl.rdcap[data-n="4"] { transition-delay: calc(var(--in-delay) + 3.95s); }
+
+/* =====================================================================
+   ВЫНОСКИ В СТИЛЕ ЧЕРТЕЖА — единый стиль подписей всей презентации.
+   Точка на объекте → линия под 45° → «полка», текст стоит на полке.
+   Без фона и рамок: подпись — часть линейного рисунка.
+   ===================================================================== */
+.lbl::before { left: -3px; bottom: -3px; width: 6px; height: 6px; }
+.lbl::after { left: 0; bottom: 0; width: 34px; height: 1px; background: var(--navy); transform-origin: 0 50%; transform: rotate(-45deg); }
+.lbl > div { transform: translate(24px, -24px); background: none; border: 0; border-bottom: 1px solid var(--navy); padding: 0 12px 7px 0; gap: 10px; font-weight: 500; }
+.lbl > div span { background: none; color: var(--burgundy); padding: 0; font: 500 13px/1 var(--f-mono), monospace; letter-spacing: .06em; }
+.lbl.tag > div, .lbl.gate > div, .lbl.big > div, .lbl.side > div, .s-ops .lbl.ex > div { padding: 0 12px 7px 0; }
+.lbl.mini > div, .lbl.sec > div { transform: translate(24px, -24px); padding: 0 12px 7px 0; }
+.lbl.mini::after, .lbl.sec::after { height: 1px; }
+.lbl.warn::after { background: var(--burgundy); }
+.lbl.warn > div { border-bottom-color: var(--burgundy); }
+/* ключевые: бордовая полка и бордовый текст вместо заливки */
+.lbl.tag.key > div, .lbl.note.key > div { background: none; color: var(--burgundy); border-bottom-color: var(--burgundy); }
+.lbl.tag.key > div small, .lbl.note.key > div small, .lbl.note.key > div b, .lbl.note.key > div p { color: var(--burgundy); }
+.lbl.tag.key::after, .lbl.note.key::after { background: var(--burgundy); }
+.lbl.note > div { background: none; padding: 0 0 9px 0; }
+.lbl.num > div > span:first-child { background: none; color: var(--burgundy); padding: 0; }
+/* подписи снизу: линия вниз-вправо, полка над текстом */
+.lbl.below::after { bottom: auto; top: 0; transform: rotate(45deg); }
+.lbl.below > div { bottom: auto; top: 0; transform: translate(24px, 24px); border-bottom: 0; border-top: 1px solid var(--navy); padding: 8px 12px 0 0; }
+/* подписи сбоку: короткая горизонтальная линия, без полки */
+.lbl.side-l > div, .lbl.side-r > div, .lbl.side > div { border-bottom: 0; padding: 0; background: none; }
+/* номера операций, значки слоёв — просто цифры */
+.lbl.opn > div { border: 0; padding: 2px 0; background: none; }
+.lbl.opn.key > div { color: var(--burgundy); background: none; }
+.lbl.badge > div { background: none; color: var(--burgundy); padding: 0; }
+.lbl.badge.p > div { background: none; color: var(--navy); }
+/* ворота конвейера: подсветка пройденных — цветом полки, а не заливкой */
+.s-wf .lbl.gate > div { background: none !important; }
+/* карточки основателей: линия сверху вместо карточки */
+.lbl.fcard > div { background: none; border: 0; border-top: 2px solid var(--navy); padding: 14px 0 0; }
+.lbl.fcard em { background: none; color: var(--navy); padding: 0; }
+.lbl.fcard em.g { background: none; color: #4E7F67; }
+/* текст выноски поверх линий модели читается за счёт мягкого «выреза» цветом фона */
+.lbl > div { text-shadow: 0 0 2px #F3F4F5, 0 0 4px #F3F4F5, 0 0 8px #F3F4F5, 0 0 12px #F3F4F5; }
+.lbl.warn > div span { background: none; color: var(--burgundy); }
+/* «вырез» цветом страницы под текстом: читается поверх линий, но плашкой не выглядит */
+.lbl > div { background: var(--bg); text-shadow: none; }
+.lbl.cap > div, .lbl.rdcap > div, .lbl.mon > div, .lbl.badge > div { background: none; }
+.s-wf .result > span { margin-top: 20px; }
+
+/* выноски с автоматически выбранным местом: полка там, где свободно */
+.lbl.auto > div { transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)); transition: transform .5s var(--ease-out); }
+.lbl.auto.lft > div { transform: translate(calc(var(--dx) * 1px - 100%), calc(var(--dy) * 1px)); padding: 0 0 7px 12px; }
+.lbl.auto::after { width: calc(var(--len) * 1px); transform: rotate(calc(var(--ang) * 1deg)); transition: width .5s var(--ease-out), transform .5s var(--ease-out); }
+
+/* подпись без выбранного места пока скрыта */
+.lbl.unplaced { opacity: 0 !important; }
+
+/* полка пояснения — по ширине текста, а не фиксированной карточки */
+.s-assets .lbl.note > div { width: max-content; max-width: 300px; }
+
+/* уходящая подпись гаснет быстро, новая появляется уже после неё */
+.s-assets .lbl.note:not(.is-cur) { transition: opacity .25s var(--ease-io); }
+
+/* подписи с автоматическим местом появляются сразу, как только место выбрано: прежние задержки уже не нужны */
+.lbl.auto { transition-delay: 0s !important; }
+
+/* 12 · подписи каналов — дальше от предметов, с длинной выноской; остаток денег — слева от пачки */
+.s-cf .lbl.side-r > div { transform: translate(64px, -50%); }
+.s-cf .lbl.side-r > div::after { left: -56px; width: 46px; }
+.s-cf .lbl.side-l > div { transform: translate(calc(-100% - 40px), -50%); }
+.s-cf .lbl.side-l > div::after { right: -34px; width: 28px; }
+.s-cf .lbl.live.side-r > div { transform: translate(40px, -100%); }
+.s-cf .lbl.live.side-r > div::after { left: -34px; width: 28px; top: 100%; }
+
+/* ---------- Титул и «Спасибо» по шаблону РАНХиГС ---------- */
+.s-cover { background: #002A5C; }
+.s-cover .rn-emblem { position: absolute; left: 1281px; top: 0; width: 839px; height: 1080px; pointer-events: none; }
+.s-cover .rn-logo { position: absolute; left: 96px; top: 100px; width: 458px; height: auto; }
+.s-cover .rn-title { position: absolute; left: 96px; top: 360px; width: 1120px; margin: 0; font: 700 82px/1.12 var(--f-body), Arial, sans-serif; letter-spacing: -0.01em; color: #fff; }
+.s-cover .rn-who { position: absolute; left: 100px; top: 700px; width: 1120px; margin: 0; font: 700 26px/1.4 var(--f-body), Arial, sans-serif; color: #fff; }
+.s-thanks .rn-thanks { position: absolute; left: 50px; top: 372px; margin: 0; font: 900 150px/.88 var(--f-head), 'Arial Black', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; color: #4E6A92; }
+.deck[data-slide="1"] .foot, .deck[data-slide="16"] .foot { opacity: 0; }
+
+/* ---------- 02 · План ---------- */
+.s-title .hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.t-plan { position: absolute; left: var(--pad-x); bottom: 96px; width: 820px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.t-plan li { display: grid; grid-template-columns: 76px 1fr; align-items: baseline; padding: 13px 0 14px; border-top: 1px solid var(--line); font: 600 32px/1.15 var(--f-head), sans-serif; letter-spacing: -0.01em; color: var(--ink); }
+.t-plan li:last-child { border-bottom: 1px solid var(--line); }
+.t-plan li b { font: 500 16px/1 var(--f-mono), monospace; letter-spacing: .14em; color: var(--burgundy); }
