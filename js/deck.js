@@ -53,7 +53,7 @@
        полки (вправо/влево, короче/длиннее). Берётся первое, где текст не
        лежит на линиях и гранях модели, на другом тексте и не выходит за край.
        Линия-выноска вытягивается до выбранного места.                      */
-    const AUTO_SKIP = ['yr', 'side-l', 'side-r', 'side', 'below', 'cap', 'rdcap', 'mon', 'opn', 'badge', 'fcard', 'zero', 'live']; // живые счётчики едут вместе с моделью и видны всегда
+    const AUTO_SKIP = ['dcap', 'gapl', 'yr', 'side-l', 'side-r', 'side', 'below', 'cap', 'rdcap', 'mon', 'opn', 'badge', 'fcard', 'zero', 'live']; // живые счётчики едут вместе с моделью и видны всегда
     const CANDS = [[24, -24, 0], [56, -56, 0], [-24, -24, 1], [-56, -56, 1], [140, -30, 0], [-140, -30, 1], [30, -120, 0], [-30, -120, 1], [96, -96, 0], [-96, -96, 1], [200, -60, 0], [-200, -60, 1], [60, -170, 0], [-60, -170, 1], [56, 56, 0], [-56, 56, 1]];
     const effOp = e => { let o = 1; for (let n = e; n && n.nodeType === 1 && n !== deck; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
     function autoPlace(s) {
@@ -178,7 +178,7 @@
           const m = World.morphMatrix(el.dataset.morph, el.dataset.morphShot, left, top, el.offsetWidth, el.offsetHeight);
           void el.offsetWidth;
           el.style.transformOrigin = '0 0';
-          el.style.transition = reduce ? 'none' : 'transform 1.3s cubic-bezier(.65,0,.35,1), opacity .5s linear .95s';
+          el.style.transition = reduce ? 'none' : 'transform 1.3s cubic-bezier(.65,0,.35,1), opacity ' + (s.dataset.morphFade || '.5s linear .95s');
           el.style.transform = m; el.style.opacity = '0';
         } else if (!on && el._morphed) {
           el._morphed = false;
@@ -202,7 +202,7 @@
         const type = (dir > 0 ? s.dataset.trans : old && old.dataset.trans) || 'fade';
         const T = TRANS[type] || TRANS.fade;
         s.style.setProperty('--from', T.in(dir));
-        s.style.setProperty('--in-delay', (initial ? 0 : T.delay) + 's');
+        s.style.setProperty('--in-delay', (initial ? 0 : (dir > 0 && s.dataset.delay ? +s.dataset.delay : T.delay)) + 's');
         if (old) { old.style.setProperty('--from', T.out(dir)); old.classList.remove('is-active'); old.classList.add('was-active'); setTimeout(() => { old.classList.remove('was-active'); if (!old.classList.contains('is-active')) unmorph(old); }, 1400); }
         if (initial) { s.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transition = ''; })); }
         void s.offsetWidth;
@@ -310,7 +310,7 @@
     const h = parseInt((location.hash || '').slice(1), 10);
     go(isNaN(h) ? 0 : h - 1, 0, true);
     requestAnimationFrame(loop);
-    setTimeout(() => deck.querySelector('.hint').classList.add('hide'), 5200);
+    setTimeout(() => { const h = deck.querySelector('.hint'); if (h) h.classList.add('hide'); }, 5200);
   }
 
   global.Deck = Deck;

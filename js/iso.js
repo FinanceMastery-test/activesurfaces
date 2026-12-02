@@ -121,7 +121,7 @@
 
   Renderer.prototype.draw = function (nodes, cam, style) {
     const S = Object.assign({ sw: 1.7, wire: 0 }, style);
-    S.zk = clamp(Math.pow(cam.scale, 0.3), 0.75, 2.2);
+    S.zk = clamp(Math.pow(cam.scale, 0.3), 0.75, 1.85);
     const B = this.B = basis(cam);
     const out = { ground: [], shadow: [], main: [] };
     const top = [];
@@ -202,7 +202,7 @@
     const fc = css(fill);
     // грани без контура «зашиваются» своим цветом, чтобы не было швов сглаживания
     // каркасный режим (wire → 1): заливки исчезают, остаются контуры — модель становится чертежом
-    const fo = 1 - 0.94 * S.wire;
+    const fo = f.keep ? 1 : 1 - 0.94 * S.wire; // keep: заливка остаётся и на чертеже (напечатанные ячейки)
     return { depth, cmds: [{ d, fill: fc, stroke: f.ns ? fc : (f.c || PAL.navy), sw: f.ns ? 0.8 : (f.w || 1) * S.sw * S.zk, op, dash: f.ns ? '' : (f.dash || ''), fo, so: f.ns ? fo : 1 }] };
   };
 
@@ -248,7 +248,7 @@
   function box(o) {
     const x = o.x, y = o.y, z = o.z, w = o.w, d = o.d, h = o.h;
     const c = o.c || PAL.navy, fc = o.fc || PAL.white, top = o.top || fc;
-    const F = (p, n, f2) => ({ p, n, c, fc: f2, w: o.w2, dash: o.dash, ns: o.ns });
+    const F = (p, n, f2) => ({ p, n, c, fc: f2, w: o.w2, dash: o.dash, ns: o.ns, keep: o.keep });
     return {
       layer: o.layer, order: o.order, op: o.op, at: [x + w / 2, y + d / 2, z + h / 2], ord: 'seq',
       g: [
@@ -337,7 +337,8 @@
 
     const nodes = [], cellNodes = [];
     pieces.forEach((pc, idx) => {
-      const u0 = pc[0], u1 = pc[1];
+      // uMax — панель обрезана по длине (часть уже намотана на рулон)
+      const u0 = pc[0], u1 = o.uMax == null ? pc[1] : Math.min(pc[1], o.uMax);
       if (u1 - u0 < 0.01) return;
       const n = N((u0 + u1) / 2);
       const a0 = S(u0, 0), b0 = S(u1, 0), b1 = S(u1, d), a1 = S(u0, d);
@@ -375,10 +376,10 @@
     }
     const all = nodes.concat(cellNodes);
     if (o.op != null) all.forEach(nd => (nd.op = (nd.op == null ? 1 : nd.op) * o.op));
-    if (o.shadow) {
-      const gz = o.shadow.z || 0, poly = [];
-      for (let i = 0; i <= 24; i++) { const q = S(w * i / 24, 0); poly.push([q[0] + 12, q[1] + 12, gz]); }
-      for (let i = 24; i >= 0; i--) { const q = S(w * i / 24, d); poly.push([q[0] + 12, q[1] + 12, gz]); }
+    if (o.shadow && !(o.uMax != null && o.uMax <= 0.5)) {
+      const gz = o.shadow.z || 0, poly = [], wS = o.uMax == null ? w : clamp(o.uMax, 0, w); // тень только у ненамотанной части
+      for (let i = 0; i <= 24; i++) { const q = S(wS * i / 24, 0); poly.push([q[0] + 12, q[1] + 12, gz]); }
+      for (let i = 24; i >= 0; i--) { const q = S(wS * i / 24, d); poly.push([q[0] + 12, q[1] + 12, gz]); }
       all.push({ layer: 'shadow', shadow: true, p: poly, op: (o.shadow.op == null ? 0.12 : o.shadow.op) * (o.op == null ? 1 : o.op) });
     }
     return {

@@ -49,7 +49,7 @@
   </section>
 
   <!-- ===================== 02 · ОГРАНИЧЕНИЯ ===================== -->
-  <section class="slide s-lim" data-num="3" data-trans="dive" data-section="Проблема" data-shots="bld,bldOrbit"
+  <section class="slide s-lim" data-num="3" data-trans="dive" data-delay="2.3" data-section="Проблема" data-shots="bld,bldOrbit"
            >
     <div class="l-head">
       <div class="kicker rv" style="--d:0">Проблема</div>
@@ -65,7 +65,7 @@
   </section>
 
   <!-- ===================== 03 · НОВОЕ ПРИМЕНЕНИЕ ===================== -->
-  <section class="slide s-demo" data-num="4" data-trans="dive" data-section="Решение"
+  <section class="slide s-demo" data-num="4" data-trans="dive" data-delay="2.3" data-section="Решение"
            data-shots="demoFlat,demoBend,demoRoll,demoLayers,demoTrio"
            >
     <div class="d-head">
@@ -78,14 +78,8 @@
     <p class="cap" data-only="1">Изгибается и&nbsp;повторяет форму поверхности.</p>
     <p class="cap" data-only="2">Плёнку можно свернуть в&nbsp;рулон. В&nbsp;таком виде материал движется по&nbsp;производственной линии.</p>
     <p class="cap" data-only="3">Солнечные ячейки нанесены на&nbsp;гибкую основу.</p>
-    <div class="states rv" style="--d:420">
-      <b><i>01</i>Плоская</b><b><i>02</i>Изогнутая</b><b><i>03</i>Свёрнутая</b><b><i>04</i>Устройство</b>
-    </div>
     <div class="lbl" data-a="cells" data-only="3"><div><span>A</span>Солнечные ячейки</div></div>
     <div class="lbl" data-a="substrate" data-only="3"><div><span>B</span>Гибкая подложка</div></div>
-    <div class="lbl note below" data-a="sFlat" data-only="4"><div><small>01 · Плоская</small><b>Лист с сеткой ячеек</b><p>ультратонкая плёнка</p></div></div>
-    <div class="lbl note below" data-a="sBent" data-only="4"><div><small>02 · Изогнутая</small><b>Повторяет форму</b><p>фасады, кровли, корпуса</p></div></div>
-    <div class="lbl note below" data-a="sRoll" data-only="4"><div><small>03 · Свёрнутая</small><b>Рулон</b><p>как материал на линии roll-to-roll</p></div></div>
   </section>
 
   <!-- ===================== 04 · ПРОИЗВОДСТВО ===================== -->
@@ -237,7 +231,7 @@
   </section>
 
   <!-- ===================== 12 · ОТЧЁТ О ДВИЖЕНИИ ДЕНЕЖНЫХ СРЕДСТВ · модель D ===================== -->
-  <section class="slide s-fs s-cf" data-num="12" data-trans="pan" data-section="Отчётность · Денежные потоки"
+  <section class="slide s-fs s-cf" data-num="12" data-trans="pan" data-morph-fade=".2s linear 1.28s" data-section="Отчётность · Денежные потоки"
            data-shots="cf,ch1,ch2,ch3" data-build="cf"
            data-note="Косвенный метод, IAS 7. Уплаченные проценты отнесены к операционной деятельности по выбору учётной политики.">
     <div class="f-head">
@@ -404,11 +398,11 @@
       <div class="kicker">Сборка финансовой картины</div>
       <p class="e-line">Три отчёта<br>об&nbsp;<em>одной компании</em></p>
     </div>
-    <div class="lbl tag" data-a="rB" data-only="0"><div><small>Баланс</small><b>положение</b></div></div>
-    <div class="lbl tag" data-a="rP" data-only="0"><div><small>Отчёт о прибыли</small><b>результат</b></div></div>
-    <div class="lbl tag" data-a="rC" data-only="0"><div><small>ОДДС</small><b>деньги</b></div></div>
-    <div class="lbl tag key" data-a="linkP" data-only="0"><div><small>Прибыль → капитал</small><b data-fill="profit"></b></div></div>
-    <div class="lbl tag pos" data-a="linkC" data-only="0"><div><small>Остаток денег → баланс</small><b data-fill="cash"></b></div></div>
+    <div class="lbl dcap" data-a="rP" data-only="0"><div><b>Отчёт о&nbsp;прибыли</b><small>результат за&nbsp;год</small></div></div>
+    <div class="lbl dcap" data-a="rB" data-only="0"><div><b>Баланс</b><small>положение на&nbsp;31.12</small></div></div>
+    <div class="lbl dcap" data-a="rC" data-only="0"><div><b>ОДДС</b><small>движение денег</small></div></div>
+    <div class="lbl gapl key" data-a="linkP" data-only="0"><div><small>прибыль</small><b data-fill="profit"></b></div></div>
+    <div class="lbl gapl" data-a="linkC" data-only="0"><div><small>деньги</small><b data-fill="cash"></b></div></div>
     <div class="e-strip" data-only="1">
       <div class="kicker">Итоги и перспективы</div>
       <ol>
@@ -422,7 +416,7 @@
   </section>
 
   <!-- ===================== 16 · СПАСИБО (шаблон РАНХиГС) ===================== -->
-  <section class="slide s-cover s-thanks" data-num="18" data-toc="Спасибо за внимание" data-trans="fade" data-shots="end0" data-chrome="off">
+  <section class="slide s-cover s-thanks" data-num="18" data-toc="Спасибо за внимание" data-trans="fade" data-delay="2.2" data-shots="endIn" data-chrome="off">
     <img class="rn-emblem" src="assets/img/emblem.svg" alt="">
     <p class="rn-thanks">Спасибо за<br>внимание</p>
   </section>
@@ -474,7 +468,6 @@
     <div class="fs-wrap"><div class="fs-col fs-a"></div><div class="fs-col fs-p"></div></div>
   </section>
 
-  <div class="hint">→ / ← листать · C содержание · F полный экран · T сменить шрифты</div>
   <div class="toast"></div>
 </div>
 

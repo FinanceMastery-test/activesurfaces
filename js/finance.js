@@ -158,20 +158,23 @@
       let p = null;
       if (pos >= i) p = rest;
       else if (pos > i - 1) {
+        // срез отделяется от верха блока ровно под воротами, остаётся у ворот и плавно опускается в сторону
         const t = pos - (i - 1);
-        if (t > 0.5) { const f = smooth((t - 0.5) / 0.5); p = [gx(i) + (1 - f) * 0, lerp(0, -300, f), lerp(CV[i] / 1000 * KC, 0, f)]; }
+        if (t >= 0.5) { const f = ease.inOut(clamp((t - 0.5) / 0.5)); p = [gx(i), lerp(0, -300, f), lerp(CV[i] / 1000 * KC, 0, f)]; }
       }
       if (p) out.push(obj.slab('neg', { x: p[0], y: p[1], z: p[2], w: 150, d: 150, h: e, op }));
       an['cs' + i] = [rest[0], rest[1] - 75, e + 10];
     }
     // блок финансового результата
     const i = Math.min(6, Math.ceil(pos - 1e-6)), t = pos - (i - 1);
+    // блок целый до ворот; под воротами верх отрезается (его дальше несёт срез), блок едет ниже
     let v = CV[Math.round(pos)];
-    if (Math.abs(pos - Math.round(pos)) > 1e-3 && i >= 1) v = lerp(CV[i - 1], CV[i], smooth(clamp((t - 0.35) / 0.3)));
+    if (Math.abs(pos - Math.round(pos)) > 1e-3 && i >= 1) v = t < 0.5 ? CV[i - 1] : CV[i];
     const bx = X0 + pos * STEP, bh = v / 1000 * KC;
     out.push(obj.slab(pos > 5.5 ? 're' : 'cap', { x: bx, y: 0, w: 180, d: 180, h: bh, op }));
     out.push(footShadow(bx - 90, -90, 180, 180, 0, 0.1 * opv(op), 12));
-    an.cBlock = [bx, -90, bh + 14];
+    an.cBlock = [bx - 90, -90, bh]; // левое верхнее ребро: подпись слева не заходит на блок
+    an.cBlockR = [bx + 90, -90, bh]; // правое верхнее ребро: подпись справа
     obj.convNow = { v, pos };
     return { nodes: out, anchors: an };
   };
@@ -218,11 +221,12 @@
       const P = (s, q, z) => [lerp(LA, LB, s), lerp(yA, yB, s) + q * lerp(CA, CW, s), z];
       out.push(Object.assign({ p: [P(0, -1, 0), P(1, -1, 0), P(1, 1, 0), P(0, 1, 0)], n: [0, 0, 1], two: true, c: PAL.navy, fc: '#F8F9FB', op: so }, { order: -1 }));
       [-1, 1].forEach(q => out.push(Object.assign(lineP([P(0, q, 14), P(1, q, 14)], PAL.navy, 1, '', { op: so }), { order: -0.8 })));
+      const sso = so * (o.src == null ? 1 : clamp(o.src)); // источники проявляются, когда к ним приезжают листы отчёта
       // финансовая: пачка акционерных сертификатов (синяя лента) и договор кредита (бордовая печать)
-      if (L.src === 'cap') out.push(paperStack({ x: SX - 44, y: yB + 12, w: 92, d: 118, n: 14, band: PAL.navy, op: so }), paperStack({ x: SX + 62, y: yB - 20, w: 84, d: 108, n: 3, seal: true, op: so }));
-      if (L.src === 'eq') out.push(...obj.equipment({ x: SX, y: yB, s: 120, h: 110, op: so }));
+      if (L.src === 'cap' && sso > 0.004) out.push(paperStack({ x: SX - 44, y: yB + 12, w: 92, d: 118, n: 14, band: PAL.navy, op: sso }), paperStack({ x: SX + 62, y: yB - 20, w: 84, d: 108, n: 3, seal: true, op: sso }));
+      if (L.src === 'eq' && sso > 0.004) out.push(...obj.equipment({ x: SX, y: yB, s: 120, h: 110, op: sso }));
       // операционная: коробка заказа клиента (деньги пришли) и сырьё (основная часть ушла)
-      if (L.src === 'raw') out.push(...obj.orderBox({ x: SX - 44, y: yB + 10, s: 92, op: so }), ...obj.sheets({ x: SX + 62, y: yB - 16, s: 92, h: 46, n: 5, op: so }));
+      if (L.src === 'raw' && sso > 0.004) out.push(...obj.orderBox({ x: SX - 44, y: yB + 10, s: 92, op: sso }), ...obj.sheets({ x: SX + 62, y: yB - 16, s: 92, h: 46, n: 5, op: sso }));
       an[L.id] = [SX + 70, yB, L.src === 'raw' ? 30 : 60];
       if (a < 0.01) return;
       const flow = (n, q, toCash, col) => {
@@ -237,7 +241,7 @@
     });
     // пачка денег — тот же предмет, что «Денежные средства» на других слайдах
     out.push(Object.assign(rectLine(TX - BW / 2, -BD / 2, TX + BW / 2, BD / 2, 0, PAL.grey, 0.9, '8 6', op), { order: -1.5 }));
-    const seg = Math.min(2, Math.floor(k)), f = k >= 3 ? 1 : smooth(clamp((k - seg - 0.3) / 0.6));
+    const seg = Math.min(2, Math.floor(k)), f = k >= 3 ? 1 : clamp(k - seg); // плавно на всём шаге: hK уже сглажен дорожкой
     const v = k >= 3 ? CASH[3] : lerp(CASH[seg], CASH[seg + 1], f), h = v * KT;
     if (h > 0.6) {
       out.push(footShadow(TX - BW / 2, -BD / 2, BW, BD, 0, 0.12 * op, 20));
@@ -246,6 +250,35 @@
     an.hub = [TX + BW / 2, BD / 2, h]; // правый задний угол верха пачки — подпись справа от пачки, над началом каналов
     obj.cashNow = { v, k };
     return { nodes: out, anchors: an };
+  };
+
+  /* ---------- Переход «таблица ОДДС → каналы» (слайд 12) ----------
+     Таблица ложится на пол (HTML), в тех же местах её разделы подменяются
+     листами; листы разъезжаются к своим каналам и становятся источниками,
+     итог уходит в контур пачки денег. m: 0…1.                               */
+  const CF_SECS = [
+    { r: 'chOp', f0: 0.02, f1: 0.61, n: 8, to: [SX, -LY], w: 140, d: 140 },
+    { r: 'chIF', f0: 0.02, f1: 0.24, n: 3, to: [SX, 0], w: 140, d: 140 },
+    { r: 'chIF', f0: 0.24, f1: 0.575, n: 5, to: [SX, LY], w: 140, d: 140 },
+    { r: 'chIF', f0: 0.575, f1: 0.98, n: 4, to: [TX, 0], w: BW, d: BD }
+  ];
+  obj.cfSheets = function (o) {
+    const m = clamp(o.m || 0), op = opv(o.op), out = [];
+    if (m < 0.001) return { nodes: out, anchors: {} };
+    const ap = clamp(m / 0.08);
+    CF_SECS.forEach((S, i) => {
+      const R = obj.chRects[S.r], ya = R[3] - S.f0 * (R[3] - R[1]), yb = R[3] - S.f1 * (R[3] - R[1]);
+      const t = ease.inOut(clamp((m - 0.12 - i * 0.07) / 0.62)), so = op * ap * (1 - clamp((t - 0.85) / 0.15));
+      if (so < 0.004) return;
+      const cx = lerp((R[0] + R[2]) / 2, S.to[0], t), cy = lerp((ya + yb) / 2, S.to[1], t), z = 1 + Math.sin(Math.PI * t) * 70;
+      const w = lerp(R[2] - R[0], S.w, t), d = lerp(ya - yb, S.d, t), x0 = cx - w / 2, y1 = cy + d / 2;
+      const g = [box({ x: x0, y: cy - d / 2, z, w, d, h: 2, fc: PAL.white, top: '#FFFFFF', c: PAL.navy, op: so, w2: 0.9 })];
+      // строки раздела: заголовок с синей чертой вверху (дальний край), под ним строки
+      g.push(lineP([[x0 + w * 0.04, y1 - d * 0.14, z + 2.2], [x0 + w * 0.96, y1 - d * 0.14, z + 2.2]], PAL.navy, 2, '', { op: so }));
+      for (let j = 1; j < S.n; j++) { const yy = y1 - d * (0.14 + 0.84 * j / S.n); g.push(lineP([[x0 + w * 0.04, yy, z + 2.2], [x0 + w * 0.96, yy, z + 2.2]], '#9AA3B5', 0.9, '', { op: so })); }
+      out.push({ g, ord: 'seq', at: [cx, cy, z + 1] });
+    });
+    return { nodes: out, anchors: {} };
   };
 
   /* =====================================================================
@@ -381,13 +414,18 @@
      ===================================================================== */
   obj.reports = function (o) {
     const op = o.op, r = clamp(o.rise == null ? 1 : o.rise), out = [], an = {};
-    const W = 300, H = 380, PL = [{ id: 'rB', x: -390, y: 0, rows: 11, hi: { 0: PAL.navy, 8: PAL.burgundy } }, { id: 'rP', x: 0, y: 70, rows: 9, hi: { 8: PAL.burgundy } }, { id: 'rC', x: 390, y: 0, rows: 12, hi: { 11: PAL.navy } }];
+    // баланс в центре: к нему сходятся обе связи
+    const W = 300, H = 380, X = 460, PL = [
+      { id: 'rP', x: -X, rows: 9, hi: { 8: PAL.burgundy } },
+      { id: 'rB', x: 0, rows: 12, hi: { 8: PAL.burgundy, 11: PAL.navy } },
+      { id: 'rC', x: X, rows: 12, hi: { 11: PAL.navy } }
+    ];
     const rowZ = (h, j) => h - 70 - j * 24;
     PL.forEach((pl, i) => {
       const k = ease.out(clamp(r * 3.6 - i)), h = H * k, so = opv(op) * Math.min(1, k * 1.5);
       if (k < 0.01) return;
-      const g = [box({ x: pl.x - W / 2, y: pl.y, z: 0, w: W, d: 10, h, fc: PAL.white, top: '#F6F7F9', op: so })];
-      const fy = pl.y - 0.7;
+      const g = [box({ x: pl.x - W / 2, y: 0, z: 0, w: W, d: 10, h, fc: PAL.white, top: '#F6F7F9', op: so })];
+      const fy = -0.7;
       if (h > 120) {
         g.push(lineP([[pl.x - W / 2 + 24, fy, h - 36], [pl.x - W / 2 + 150, fy, h - 36]], PAL.navy, 3, '', { n: [0, -1, 0], op: so }));
         for (let j = 0; j < pl.rows; j++) {
@@ -396,18 +434,24 @@
           g.push(lineP([[pl.x - W / 2 + 24, fy, zz], [pl.x + W / 2 - (hc ? 24 : 90), fy, zz]], hc || '#B7BFCC', hc ? 2.2 : 0.9, '', { n: [0, -1, 0], op: so }));
         }
       }
-      out.push(footShadow(pl.x - W / 2, pl.y, W, 10, 0, 0.1 * so, 20));
-      out.push({ g, ord: 'seq', at: [pl.x, pl.y + 5, h / 2] });
-      an[pl.id] = [pl.x, pl.y, h + 24];
+      out.push(footShadow(pl.x - W / 2, 0, W, 10, 0, 0.1 * so, 20));
+      out.push({ g, ord: 'seq', at: [pl.x, 5, h / 2] });
+      an[pl.id] = [pl.x, 0, -30];
     });
     const lk = clamp((r - 0.8) / 0.2);
+    out.push(Object.assign(box({ x: -X - 200, y: -60, z: -14, w: 2 * X + 400, d: 220, h: 14, c: '#B7BFCC', fc: PAL.white, top: '#FAFBFC', op: opv(op) * clamp(r * 3), w2: 0.8 }), { order: -1 }));
     if (lk > 0.01) {
-      const zP = rowZ(H, 8), zB8 = rowZ(H, 8), zC = rowZ(H, 11), zB0 = rowZ(H, 0);
-      out.push(lineP([[-150, 70 - 0.7, zP], [-240, -0.7, zB8]], PAL.burgundy, 2.4, '', { op: opv(op) * lk, order: 2 }));
-      out.push(lineP([[240, -0.7, zC], [200, -60, H + 40], [-260, -60, H + 40], [-240, -0.7, zB0]], PAL.navy, 2, '6 6', { op: opv(op) * lk, order: 2 }));
-      out.push(Object.assign(box({ x: -560, y: -60, z: -14, w: 1120, d: 220, h: 14, c: '#B7BFCC', fc: PAL.white, top: '#FAFBFC', op: opv(op) * lk, w2: 0.8 }), { order: -1 }));
-      an.linkP = [-195, 35, (zP + zB8) / 2];
-      an.linkC = [0, -60, H + 40];
+      const so = opv(op) * lk, zP = rowZ(H, 8), zC = rowZ(H, 11), e1 = X - W / 2 + 10, e0 = W / 2 + 10;
+      // прибыль → нераспределённая прибыль; остаток денег → денежные средства (стрелки входят в баланс)
+      const arrow = (xa, xb, z, c) => {
+        const xm = lerp(xa, xb, ease.inOut(lk)), d = Math.sign(xb - xa);
+        out.push(Object.assign(lineP([[xa, -1, z], [xm, -1, z]], c, 2.6, '', { op: so }), { order: 2 }));
+        if (lk > 0.9) out.push(Object.assign(lineP([[xb - d * 14, -1, z + 9], [xb, -1, z], [xb - d * 14, -1, z - 9]], c, 2.6, '', { op: so }), { order: 2 }));
+      };
+      arrow(-e1, -e0, zP, PAL.burgundy);
+      arrow(e1, e0, zC, PAL.navy);
+      an.linkP = [-(e0 + e1) / 2, -1, zP + 14];
+      an.linkC = [(e0 + e1) / 2, -1, zC + 14];
     }
     return { nodes: out, anchors: an };
   };
@@ -422,6 +466,13 @@
     const op = opv(o.op), k = clamp(o.k == null ? 4 : o.k, 0, 4), out = [], an = {};
     const T = FIN.totals, KR = 0.13;
     // дорожка между этапами
+    // полный пунктир сразу (переход со станка: лента становится дорожкой)
+    const fp = clamp(o.path || 0);
+    if (fp > 0.01) for (let i = 0; i < 4; i++) {
+      const x0 = RX[i] + 140, x1 = RX[i + 1] - 120;
+      out.push(Object.assign(lineP([[x0, 0, 1], [x1, 0, 1]], PAL.navy, 1.6, '7 6', { op: op * fp }), { order: -0.5 }));
+      out.push(Object.assign(lineP([[x1 - 16, -10, 1], [x1, 0, 1], [x1 - 16, 10, 1]], PAL.navy, 1.6, '', { op: op * fp }), { order: -0.5 }));
+    }
     for (let i = 0; i < 4; i++) {
       const a = clamp(k - i), x0 = RX[i] + 140, x1 = RX[i + 1] - 120;
       // весь путь виден заранее — бледно; пройденная часть — ярко
@@ -435,7 +486,8 @@
     for (let n = 0; n < 15; n++) {
       const r = Math.floor(n / 5), c = n % 5, x = RX[0] - 110 + c * 50, y = 50 - r * 50;
       const key = FIN.TX[n].key;
-      out.push(box({ x: x - 19, y: y - 19, z: 0, w: 38, d: 38, h: 6, fc: key ? '#E6EFF4' : PAL.white, top: key ? '#C7DFE8' : '#FFFFFF', c: PAL.navy, op, w2: 0.8 }));
+      const cop = op * (o.cards == null ? 1 : clamp(o.cards)); // карточки проявляются, когда на место легли ячейки с ленты
+      if (cop > 0.004) out.push(box({ x: x - 19, y: y - 19, z: 0, w: 38, d: 38, h: 6, fc: key ? '#E6EFF4' : PAL.white, top: key ? '#C7DFE8' : '#FFFFFF', c: PAL.navy, op: cop, w2: 0.8 }));
     }
     an.rd0 = [RX[0], -80, 0];
     const st = i => ease.out(clamp(k - i + 1)); // появление предмета i-го этапа
@@ -570,6 +622,23 @@
     });
     return { nodes: out, anchors: an };
   };
+  /* ---------- Переход «схема задания → лента года» (слайд 6 → 7) ----------
+     15 карточек операций поднимаются из сетки 5 × 3 и по дуге ложатся
+     каждая на свою дату на шкале 2023 года. m: 0…1 — ход перелёта.          */
+  obj.mapToLine = function (o) {
+    const m = clamp(o.m || 0), op = opv(o.op), out = [];
+    if (m < 0.001) return { nodes: out, anchors: {} };
+    for (let i = 0; i < 15; i++) {
+      const r = Math.floor(i / 5), c = i % 5, key = FIN.TX[i].key;
+      const sx = -760 - 110 + c * 50, sy = 50 - r * 50, tx = KN[i + 1][1];
+      const t = ease.inOut(clamp((m - i * 0.03) / 0.55));
+      const x = lerp(sx, tx, t), y = lerp(sy, 0, t), z = Math.sin(Math.PI * t) * (180 + i * 14), sz = lerp(38, 74, t), h = lerp(6, 10, t);
+      out.push(footShadow(x - sz / 2, y - sz / 2, sz, sz, 0, 0.08 * op * (1 - Math.sin(Math.PI * t)), 8));
+      out.push(box({ x: x - sz / 2, y: y - sz / 2, z, w: sz, d: sz, h, fc: key ? '#E6EFF4' : PAL.white, top: key ? '#C7DFE8' : '#FFFFFF', c: PAL.navy, op, w2: 0.8 }));
+    }
+    return { nodes: out, anchors: {} };
+  };
+
   /* =====================================================================
      ВЕСЫ ЛИКВИДНОСТИ: слева оборотные активы, справа краткосрочные
      обязательства. Наклон коромысла растёт с коэффициентом ликвидности.
@@ -641,8 +710,9 @@
     out.push(obj.slab('cap', { x: X, y: 0, w: W, d: W, h: hc, op }));
     out.push(obj.slab('re', { x: X, y: 0, z: hc, w: W, d: W, h: hr, op }));
     out.push(obj.slab('adv', { x: X, y: 0, z: hc + hr, w: W, d: W, h: ha, op }));
-    an.stEq = [X + W / 2, -W / 2, (hc + hr) / 2];
-    an.stL = [X + W / 2, -W / 2, hc + hr + ha / 2];
+    // дальнее правое ребро: правая грань столбца остаётся левее подписи
+    an.stEq = [X + W / 2, W / 2, (hc + hr) / 2];
+    an.stL = [X + W / 2, W / 2, hc + hr + ha / 2];
     return { nodes: out, anchors: an };
   };
 

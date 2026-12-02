@@ -121,7 +121,7 @@
 .fl-row { display: grid; grid-template-columns: 260px 1fr 190px; align-items: center; gap: 20px; padding: 12px 0; font-size: 24px; }
 .fl-row .track { height: 22px !important; }
 .s-cf .fs-wrap { transition: opacity .6s var(--ease-io); }
-.s-cf[data-cur="1"] .fs-wrap { opacity: .12; }
+.s-cf[data-cur="1"] .fs-wrap { opacity: 1; } /* таблица не гаснет: ложится на пол и подменяется листами */
 .fl-row .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy); }
 .fl-row.neg .v { color: var(--burgundy); }
 .fl-row .track { position: relative; height: 14px; }

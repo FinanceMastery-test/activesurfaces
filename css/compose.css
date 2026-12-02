@@ -198,7 +198,7 @@
 .s-cf .lbl.note > div b { color: var(--burgundy); }
 .s-cf .lbl.note > div b.p { color: var(--navy); }
 .s-cf .lbl.note.is-on { transition-delay: 1.4s; }
-.s-cf[data-cur="1"] .lbl.is-on { transition-delay: 2.6s; }
+.s-cf[data-cur="1"] .lbl.is-on { transition-delay: 3.3s; }
 .s-cf[data-cur="2"] .lbl.note[data-step="1"], .s-cf[data-cur="3"] .lbl.note:is([data-step="1"], [data-step="2"]) { opacity: .5; transition-delay: 0s; }
 
 /* ---------- 07 · профиль баланса: легенда слева, лента по году, таблица ниже ---------- */
@@ -369,7 +369,7 @@
 .s-cover .rn-logo { position: absolute; left: 96px; top: 100px; width: 458px; height: auto; }
 .s-cover .rn-title { position: absolute; left: 96px; top: 360px; width: 1120px; margin: 0; font: 700 82px/1.12 var(--f-body), Arial, sans-serif; letter-spacing: -0.01em; color: #fff; }
 .s-cover .rn-who { position: absolute; left: 100px; top: 700px; width: 1120px; margin: 0; font: 700 26px/1.4 var(--f-body), Arial, sans-serif; color: #fff; }
-.s-thanks .rn-thanks { position: absolute; left: 50px; top: 372px; margin: 0; font: 900 150px/.88 var(--f-head), 'Arial Black', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; color: #4E6A92; }
+.s-thanks .rn-thanks { position: absolute; left: 64px; top: 440px; margin: 0; font: 900 110px/.9 var(--f-head), 'Arial Black', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; color: #4E6A92; }
 .deck[data-slide="1"] .foot, .deck[data-slide="18"] .foot { opacity: 0; }
 
 /* ---------- 02 · План ---------- */
@@ -439,3 +439,15 @@
 .je-l i { font-style: normal; color: var(--ink); }
 .je-l b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--navy); white-space: nowrap; }
 .je-h span { font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- 17 · три отчёта: подписи под документами и над связями ---------- */
+.lbl.dcap::before, .lbl.dcap::after, .lbl.gapl::before, .lbl.gapl::after { display: none; }
+.lbl.dcap > div { bottom: auto; top: 0; transform: translate(-50%, 0); flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; }
+.lbl.dcap b { font: 700 24px/1 var(--f-body); color: var(--ink); white-space: nowrap; }
+.lbl.dcap small { font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.lbl.gapl > div { bottom: 0; transform: translate(-50%, 0); flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: none; }
+.lbl.gapl small { font: 500 12px/1 var(--f-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+.lbl.gapl b { font: 700 22px/1 var(--f-body); font-variant-numeric: tabular-nums; color: var(--navy); }
+.lbl.gapl.key small, .lbl.gapl.key b { color: var(--burgundy); }
+.s-lq .lbl.side-r > div { transform: translate(44px, -50%); }
+.s-lq .lbl.side-r > div::after { left: -36px; width: 30px; }

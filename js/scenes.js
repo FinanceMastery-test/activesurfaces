@@ -277,6 +277,7 @@
           lb.textContent = ['Выручка', 'Осталось', 'Чистая прибыль'][st];
           lv.textContent = fmt(Math.round(c.v / 500) * 500);
           live.classList.toggle('side-l', st === 0);
+          live.dataset.a = st === 0 ? 'cBlock' : 'cBlockR';
           live.classList.toggle('key', st === 2);
         }
       }
